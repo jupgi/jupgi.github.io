@@ -1,0 +1,31 @@
+name: 핫딜 모으기
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # 30분마다 (매시 7분, 37분)
+  workflow_dispatch:          # Actions 탭에서 직접 실행할 수도 있어요
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - run: python scripts/crawl.py
+      - name: 바뀐 내용이 있으면 저장
+        run: |
+          git config user.name "jupgi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deals.json
+          git diff --cached --quiet || (git commit -m "핫딜 업데이트 $(TZ=Asia/Seoul date +'%m-%d %H:%M')" && git push)
