@@ -86,12 +86,31 @@
   .past li.me .pp { color:var(--point); }
   .past li.low .pp::before { content:"최저 "; font-size:10px; color:var(--good); font-weight:700; }
   .loading { color:var(--sub); font-size:13px; padding:16px 0; text-align:center; }
+  .bell { border:0; background:var(--card); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:600; color:var(--text); cursor:pointer; box-shadow:0 0 0 1px var(--line) inset; }
+  .brand-r { display:flex; align-items:center; gap:10px; }
+  .alert-btn { display:block; width:100%; margin:10px 0 4px; padding:13px; border-radius:14px; border:1.5px solid #229ed9; background:#fff; color:#229ed9; font-weight:700; font-size:15px; cursor:pointer; }
+  .a-title { font-size:20px; font-weight:800; margin:8px 0 6px; }
+  .a-desc { font-size:14px; color:var(--sub); line-height:1.5; margin:0 0 16px; }
+  .kw-row { display:flex; gap:8px; }
+  .kw-row input { flex:1; min-width:0; font-size:16px; border:1.5px solid var(--line); border-radius:12px; padding:11px 12px; outline:0; }
+  .kw-row input:focus { border-color:var(--point); }
+  .kw-row button { border:0; background:var(--text); color:#fff; border-radius:12px; padding:0 16px; font-size:15px; font-weight:600; cursor:pointer; }
+  .kws { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; min-height:8px; }
+  .kw { background:var(--point-soft); color:var(--point); border-radius:999px; padding:6px 8px 6px 12px; font-size:14px; font-weight:600; display:flex; align-items:center; gap:4px; }
+  .kw button { border:0; background:none; color:var(--point); font-size:14px; cursor:pointer; padding:0 4px; }
+  .tg { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:16px 0 8px; padding:15px; border:0; border-radius:14px; background:#229ed9; color:#fff; font-size:16px; font-weight:700; cursor:pointer; text-decoration:none; }
+  .tg[disabled] { opacity:.45; cursor:default; }
+  .a-msg { font-size:13px; text-align:center; min-height:18px; margin:4px 0; }
+  .a-msg.err { color:var(--bad); }
+  .a-alt { text-align:center; font-size:13px; color:var(--sub); margin:6px 0 14px; }
+  .a-alt a { color:#229ed9; font-weight:600; }
+  .a-note { font-size:11px; color:var(--sub); line-height:1.6; background:var(--bg); border-radius:10px; padding:10px 12px; margin-top:10px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>딜<b>줍기</b></h1><small id="updated"></small></div>
+    <div class="brand"><h1>딜<b>줍기</b></h1><div class="brand-r"><small id="updated"></small><button class="bell" id="bell">🔔 키워드 알림</button></div></div>
     <label class="search" id="box">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="찾는 상품 (예: 제로콜라)" autocomplete="off" enterkeyhint="search">
@@ -101,7 +120,7 @@
   </header>
   <p class="notice" id="notice"></p>
   <main class="list" id="list"><div class="loading">딜을 불러오는 중…</div></main>
-  <footer>딜 정보는 뽐뿌 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.</footer>
+  <footer>딜 정보는 뽐뿌 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.<br><a href="#" id="footAlert" style="color:inherit">🔔 텔레그램 키워드 알림 받기</a></footer>
 </div>
 
 <div class="dim" id="dim"></div>
@@ -240,12 +259,14 @@ function openDeal(id) {
     <div class="d-sub">${esc(d.ship || "")}${d.ship ? " · " : ""}💬 ${d.comments ?? 0} · 👍 ${d.likes ?? 0}</div>
     ${unitPrice(d) ? `<div class="d-unit">${unitText(unitPrice(d))}</div>` : ""}
     <a class="go" href="${esc(urlOf(d))}" target="_blank" rel="noopener">뽐뿌 원문 보기 →</a>
+    <button class="alert-btn" id="alertThis">🔔 이 상품 새 딜 알림 받기</button>
     <div class="sec">
       <h2>최근 30일 비슷한 딜</h2>
       <form class="term" id="termForm"><input id="term" placeholder="비교할 상품 이름" enterkeyhint="search"><button>비교</button></form>
       <div id="compare"><div class="loading">지난 딜을 불러오는 중…</div></div>
     </div>`;
   $("termForm").onsubmit = (e) => { e.preventDefault(); compare($("term").value.trim()); $("term").blur(); };
+  $("alertThis").onclick = () => openAlert([$("term").value.trim() || keywords(d.name).slice(0, 2).join(" ")].filter(Boolean));
   $("sheet").classList.add("on"); $("dim").classList.add("on"); document.body.classList.add("lock");
   $("sheet").scrollTop = 0;
   if (!history.state?.sheet) history.pushState({ sheet: 1 }, "");
@@ -332,6 +353,75 @@ function chart(items, me, fmt) {
     ${dots.join("")}${meDot.join("")}${ticks.join("")}</svg>`;
 }
 
+/* ---------- 🔔 텔레그램 키워드 알림 ---------- */
+const ALERT_API = "https://jupgi-alert.susukong.workers.dev";
+const BOT_URL = "https://t.me/jupgi_alert_bot";
+let alertKws = [];
+function openAlert(preset = []) {
+  alertKws = [];
+  preset.forEach(addKw);
+  current = null;
+  $("sheetBody").innerHTML = `
+    <p class="a-title">🔔 키워드 알림 받기</p>
+    <p class="a-desc">키워드가 들어간 새 핫딜이 뽐뿌에 올라오면 텔레그램으로 알려드려요. 가입 없이 텔레그램만 있으면 돼요.</p>
+    <form class="kw-row" id="kwForm"><input id="kwInput" placeholder="예: 제로콜라, 삼다수" maxlength="40" enterkeyhint="done"><button>추가</button></form>
+    <div class="kws" id="kws"></div>
+    <button class="tg" id="tgGo">✈️ 텔레그램으로 알림 받기</button>
+    <div class="a-msg" id="aMsg"></div>
+    <p class="a-alt">이미 봇을 쓰고 있다면 <a href="${BOT_URL}" target="_blank" rel="noopener">@jupgi_alert_bot</a>에 키워드를 바로 보내도 돼요.</p>
+    <div class="a-note">· 키워드는 최대 10개, 2글자 이상이에요. '제로콜라'로 등록하면 '코카콜라 제로'처럼 순서가 바뀐 제목도 찾아요.<br>· 알림은 새 딜이 올라온 뒤 보통 15~30분 안에 와요.<br>· 알림을 보내기 위해 텔레그램 대화 ID와 키워드만 저장해요. 봇에서 /stop 을 보내면 바로 지워져요.</div>`;
+  renderKws();
+  $("kwForm").onsubmit = (e) => { e.preventDefault(); $("kwInput").value.split(",").forEach(addKw); $("kwInput").value = ""; renderKws(); };
+  $("kws").onclick = (e) => { const i = e.target.dataset.i; if (i != null) { alertKws.splice(+i, 1); renderKws(); } };
+  $("tgGo").onclick = connectTelegram;
+  $("sheet").classList.add("on"); $("dim").classList.add("on"); document.body.classList.add("lock");
+  $("sheet").scrollTop = 0;
+  if (!history.state?.sheet) history.pushState({ sheet: 1 }, "");
+}
+function addKw(raw) {
+  const k = String(raw).trim().replace(/\s+/g, " ").slice(0, 20);
+  if (k.length >= 2 && alertKws.length < 10 && !alertKws.some((x) => norm(x) === norm(k))) alertKws.push(k);
+}
+function renderKws() {
+  $("kws").innerHTML = alertKws.map((k, i) => `<span class="kw">${esc(k)}<button type="button" data-i="${i}" aria-label="${esc(k)} 빼기">✕</button></span>`).join("");
+  $("tgGo").disabled = !alertKws.length && !$("kwInput").value.trim();
+}
+async function connectTelegram() {
+  if ($("kwInput").value.trim()) { $("kwInput").value.split(",").forEach(addKw); $("kwInput").value = ""; renderKws(); }
+  if (!alertKws.length) { $("aMsg").className = "a-msg err"; $("aMsg").textContent = "키워드를 하나 이상 입력해 주세요."; return; }
+  const btn = $("tgGo"); btn.disabled = true; btn.textContent = "연결 준비 중…";
+  // 사파리 등에서 팝업이 막히지 않도록 창을 먼저 열어 두고 주소를 나중에 넣어요
+  const win = window.open("", "_blank");
+  try {
+    const r = await fetch(`${ALERT_API}/link`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ keywords: alertKws }) });
+    const data = await r.json();
+    if (!r.ok || !data.url) throw new Error(data.error || "연결 실패");
+    if (win) win.location.href = data.url; else location.href = data.url;
+    $("aMsg").className = "a-msg";
+    $("aMsg").innerHTML = `텔레그램이 열리면 <b>시작(Start)</b>을 눌러 주세요.<br>안 열리면 <a href="${esc(data.url)}" target="_blank" rel="noopener" style="color:#229ed9;font-weight:700">여기를 눌러 주세요</a> · 30분 안에 눌러야 해요.`;
+  } catch (e) {
+    if (win) win.close();
+    $("aMsg").className = "a-msg err";
+    $("aMsg").textContent = "연결하지 못했어요. 잠시 뒤 다시 시도하거나 @jupgi_alert_bot에 키워드를 직접 보내 주세요.";
+  }
+  btn.disabled = false; btn.textContent = "✈️ 텔레그램으로 알림 받기";
+}
+$("bell").onclick = () => openAlert(words().length ? [$("q").value.trim()] : []);
+$("footAlert").onclick = (e) => { e.preventDefault(); openAlert(); };
+document.addEventListener("input", (e) => { if (e.target.id === "kwInput") renderKws(); });
+
+/* 텔레그램 알림의 '30일 가격 비교' 버튼 → #deal-번호 로 들어오면 그 딜을 바로 열어요 */
+async function openFromHash() {
+  const m = /^#deal-(\d+)$/.exec(location.hash);
+  if (!m) return;
+  const id = +m[1];
+  history.replaceState(null, "", location.pathname + location.search);
+  if (!deals.some((d) => d.id === id)) {
+    try { const old = (await loadArchive()).find((d) => d.id === id); if (old) deals.push(old); } catch {}
+  }
+  openDeal(id);
+}
+
 /* ---------- 시작 ---------- */
 (async () => {
   try {
@@ -345,6 +435,7 @@ function chart(items, me, fmt) {
     return;
   }
   chips(); render();
+  openFromHash();
 })();
 </script>
 </body>
