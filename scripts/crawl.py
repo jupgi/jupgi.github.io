@@ -18,7 +18,7 @@ BASE = "https://www.ppomppu.co.kr/zboard/"
 LIST_URL = BASE + "zboard.php?id=ppomppu&page={page}"
 PAGES = 3                 # 1~3페이지 (약 60개 딜)
 DELAY_SECONDS = 3         # 페이지 사이 대기 시간
-KEEP_HOURS = 72           # 이보다 오래된 딜은 목록에서 빼요
+KEEP_HOURS = 168          # 7일(168시간)보다 오래된 딜은 목록에서 빼요
 OUT = Path(__file__).resolve().parent.parent / "deals.json"
 KST = timezone(timedelta(hours=9))
 HEADERS = {
