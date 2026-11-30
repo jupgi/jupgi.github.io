@@ -50,6 +50,9 @@
   .chips::-webkit-scrollbar { display:none; }
   .chip { flex:none; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:7px 13px; font-size:14px; cursor:pointer; }
   .chip.on { background:var(--text); border-color:var(--text); color:#fff; }
+  .sortrow { display:flex; justify-content:flex-end; gap:4px; margin-top:8px; }
+  .sort { border:0; background:none; color:var(--sub); font-size:12px; font-weight:600; padding:5px 9px; border-radius:8px; cursor:pointer; }
+  .sort.on { background:var(--point-soft); color:var(--point); }
   .notice { margin:12px 2px 4px; font-size:12px; color:var(--sub); }
   .list { display:flex; flex-direction:column; gap:10px; margin-top:8px; }
   .deal { display:block; width:100%; text-align:left; font:inherit; box-sizing:border-box; background:var(--card); border-radius:16px; padding:14px 16px; color:inherit; border:1px solid transparent; cursor:pointer; }
@@ -149,6 +152,10 @@
       <button type="button" id="clear" aria-label="지우기">✕</button>
     </label>
     <nav class="chips" id="chips"></nav>
+    <div class="sortrow" id="sortrow">
+      <button class="sort" data-s="latest">🕐 최신순</button>
+      <button class="sort" data-s="popular">🔥 인기순</button>
+    </div>
   </header>
   <p class="notice" id="notice"></p>
   <main class="list" id="list"><div class="loading">딜을 불러오는 중…</div></main>
@@ -166,6 +173,8 @@
 const CATS = ["전체","식품","생활","디지털","패션","기타"];
 const STOP = new Set(["무료","무배","무료배송","유배","특가","할인","쿠폰","역대가","최저가","핫딜","증정","행사","세트","단독","신상","정품","국내","국산","무료반품","카드","오늘","한정","타임딜","적립","최대","추가"]);
 let deals = [], cat = "전체";
+let sortMode = "latest";
+try { sortMode = localStorage.getItem("sortMode") || "latest"; } catch {}
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = (s) => String(s).toLowerCase().replace(/\s+/g, "");
@@ -241,6 +250,8 @@ const unitText = (u) => u ? `${u.label} ${Math.round(u.value).toLocaleString("ko
 function render() {
   const q = $("q").value.trim(), ws = words().map(norm);
   const shown = groups.filter((d) => (cat === "전체" || d.category === cat) && ws.every((w) => hit(norm(d.name + d.shop), w)));
+  if (sortMode === "popular") shown.sort((a, b) => (b.likes ?? 0) * 2 + (b.comments ?? 0) - ((a.likes ?? 0) * 2 + (a.comments ?? 0)));
+  else shown.sort((a, b) => b.postedAt.localeCompare(a.postedAt));
   $("box").classList.toggle("has-text", $("q").value.length > 0);
   $("notice").textContent = q ? `'${q}' 검색 결과 ${shown.length}건 · 최근 7일` : `최근 7일 딜 ${shown.length}건 · 눌러서 30일 가격 비교`;
   $("list").innerHTML = shown.length ? shown.slice(0, 300).map((d) => `
@@ -255,6 +266,13 @@ function render() {
 }
 function chips() { $("chips").innerHTML = CATS.map((c) => `<button class="chip${c === cat ? " on" : ""}" data-c="${c}">${c}</button>`).join(""); }
 $("chips").onclick = (e) => { const c = e.target.dataset.c; if (c) { cat = c; chips(); render(); } };
+function sortRow() { $("sortrow").querySelectorAll(".sort").forEach((b) => b.classList.toggle("on", b.dataset.s === sortMode)); }
+$("sortrow").onclick = (e) => {
+  const b = e.target.closest(".sort"); if (!b) return;
+  sortMode = b.dataset.s;
+  try { localStorage.setItem("sortMode", sortMode); } catch {}
+  sortRow(); render();
+};
 $("q").oninput = render;
 $("clear").onclick = () => { $("q").value = ""; $("q").focus(); render(); };
 $("list").onclick = (e) => {
@@ -517,7 +535,7 @@ async function openFromHash() {
     $("list").innerHTML = '<div class="empty">딜 목록을 불러오지 못했어요.<br>잠시 뒤 새로고침해 주세요.</div>';
     return;
   }
-  chips(); render();
+  chips(); sortRow(); render();
   openFromHash();
 })();
 </script>
