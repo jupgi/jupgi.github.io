@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "7,37 * * * *"   # 30분마다 (매시 7분, 37분)
   workflow_dispatch:          # Actions 탭에서 직접 실행할 수도 있어요
+    inputs:
+      backfill_days:
+        description: "과거 며칠치를 채울까요? (비워 두면 평소처럼 최신 딜만)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -15,17 +20,28 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4
-      - run: python scripts/crawl.py
+      - name: 딜 모으기
+        env:
+          BACKFILL_DAYS: ${{ github.event.inputs.backfill_days }}
+        run: |
+          if [ -n "$BACKFILL_DAYS" ]; then
+            python scripts/crawl.py backfill "$BACKFILL_DAYS"
+          else
+            python scripts/crawl.py
+          fi
       - name: 바뀐 내용이 있으면 저장
         run: |
           git config user.name "jupgi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add deals.json
-          git diff --cached --quiet || (git commit -m "핫딜 업데이트 $(TZ=Asia/Seoul date +'%m-%d %H:%M')" && git push)
+          git add deals.json archive
+          git diff --cached --quiet && exit 0
+          git commit -m "핫딜 업데이트 $(TZ=Asia/Seoul date +'%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
