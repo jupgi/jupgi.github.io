@@ -101,7 +101,7 @@ function render() {
   $("list").innerHTML = shown.length ? shown.map((d) => `
     <a class="deal${d.ended ? " ended" : ""}" href="${esc(d.url)}" target="_blank" rel="noopener">
       <div class="meta"><span class="shop">${esc(d.shop)}</span><span>${ago(d.postedAt)}</span>${d.ended ? '<span class="end">종료</span>' : ""}<span class="src">${esc(d.source)}</span></div>
-      <p class="title">${mark(d.title)}</p>
+      <p class="title">${mark(d.name || d.title)}</p>
       <div class="bottom"><span class="price">${esc(d.price)}</span><span class="ship">${esc(d.ship)}</span>
         <span class="stats"><span>💬 ${d.comments ?? 0}</span><span>👍 ${d.likes ?? 0}</span></span></div>
     </a>`).join("")
