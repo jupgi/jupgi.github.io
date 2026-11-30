@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f8">
+<title>딜줍기 · 핫딜 모아보기</title>
+<style>
+  :root { --bg:#f6f6f8; --card:#fff; --text:#1d1d1f; --sub:#8a8a8e; --line:#ececf0; --point:#ff5a36; --point-soft:#fff1ed; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 16px 40px; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); padding:calc(14px + env(safe-area-inset-top)) 0 10px; }
+  .brand { display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 12px; }
+  .brand h1 { margin:0; font-size:22px; letter-spacing:-0.03em; }
+  .brand h1 b { color:var(--point); }
+  .brand small { color:var(--sub); font-size:12px; }
+  .search { display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:0 14px; height:50px; }
+  .search:focus-within { border-color:var(--point); }
+  .search svg { flex:none; color:var(--sub); }
+  .search input { flex:1; min-width:0; border:0; outline:0; font-size:16px; background:transparent; color:var(--text); }
+  .search input::-webkit-search-cancel-button { display:none; }
+  .search button { border:0; background:none; color:var(--sub); font-size:16px; padding:4px; cursor:pointer; display:none; }
+  .search.has-text button { display:block; }
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:12px 2px 2px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:7px 13px; font-size:14px; cursor:pointer; }
+  .chip.on { background:var(--text); border-color:var(--text); color:#fff; }
+  .notice { margin:12px 2px 4px; font-size:12px; color:var(--sub); }
+  .notice b { color:var(--point); font-weight:600; }
+  .list { display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+  .deal { display:block; background:var(--card); border-radius:16px; padding:14px 16px; text-decoration:none; color:inherit; border:1px solid transparent; }
+  .deal:active { border-color:var(--line); background:#fafafa; }
+  .deal.ended { opacity:.45; }
+  .meta { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--sub); margin-bottom:6px; }
+  .shop { background:var(--point-soft); color:var(--point); font-weight:600; padding:2px 7px; border-radius:6px; }
+  .src { margin-left:auto; }
+  .end { font-size:11px; font-weight:600; color:#fff; background:#9a9aa0; padding:2px 6px; border-radius:5px; }
+  .title { font-size:15px; line-height:1.4; margin:0 0 8px; word-break:keep-all; }
+  .title mark { background:#ffe58a; color:inherit; border-radius:3px; }
+  .bottom { display:flex; align-items:center; gap:10px; }
+  .price { font-size:17px; font-weight:700; letter-spacing:-0.02em; }
+  .ship { font-size:12px; color:var(--sub); }
+  .stats { margin-left:auto; display:flex; gap:10px; font-size:12px; color:var(--sub); }
+  .empty { text-align:center; color:var(--sub); padding:60px 0; font-size:14px; line-height:1.6; }
+  footer { text-align:center; color:var(--sub); font-size:11px; margin-top:28px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><h1>딜<b>줍기</b></h1><small id="updated"></small></div>
+    <label class="search" id="box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="찾는 상품 (예: 제로콜라)" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="clear" aria-label="지우기">✕</button>
+    </label>
+    <nav class="chips" id="chips"></nav>
+  </header>
+  <p class="notice" id="notice"></p>
+  <main class="list" id="list"></main>
+  <footer>딜 정보는 각 커뮤니티 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.</footer>
+</div>
+<script>
+// deals.json(크롤러 결과)이 생기기 전까지 보여줄 화면 확인용 샘플이에요. 실제 딜이 아니에요.
+const SAMPLE = [
+  ["[쿠팡] 코카콜라 제로 355ml 24캔","쿠팡","15,900원","무료배송","식품",12,18,9],
+  ["[11번가] 펩시 제로슈거 라임 500ml 20병","11번가","16,480원","무료배송","식품",35,7,4],
+  ["[G마켓] 칠성사이다 제로 210ml 30캔","G마켓","11,900원","무료배송","식품",58,22,15],
+  ["[네이버] 제주삼다수 2L 12병","네이버","9,840원","무료배송","식품",80,5,2],
+  ["[쿠팡] 로지텍 무선 마우스 M650","쿠팡","29,900원","무료배송","디지털",95,31,20],
+  ["[SSG] 3겹 데코 화장지 30롤","SSG","17,900원","무료배송","생활",140,11,6,1],
+  ["[옥션] 동원참치 라이트 150g 10캔","옥션","13,500원","3,000원","식품",210,9,3],
+  ["[쿠팡] 보조배터리 20000mAh 고속충전","쿠팡","24,900원","무료배송","디지털",260,14,8]
+].map(([title,shop,price,ship,category,min,comments,likes,ended]) =>
+  ({title,shop,price,ship,category,comments,likes,ended:!!ended,source:"뽐뿌",url:"#",
+    postedAt:new Date(Date.now()-min*60000).toISOString()}));
+
+const CATS = ["전체","식품","생활","디지털","패션","기타"];
+let deals = [], cat = "전체", sample = true;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = (s) => String(s).toLowerCase().replace(/\s+/g, "");
+const words = () => $("q").value.trim().split(/\s+/).filter(Boolean);
+
+function ago(iso) {
+  const m = Math.max(0, Math.floor((Date.now() - new Date(iso)) / 60000));
+  return m < 1 ? "방금" : m < 60 ? m + "분 전" : m < 1440 ? Math.floor(m / 60) + "시간 전" : Math.floor(m / 1440) + "일 전";
+}
+function mark(text) {
+  const ws = words().map((w) => esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const t = esc(text);
+  return ws.length ? t.replace(new RegExp("(" + ws.join("|") + ")", "gi"), "<mark>$1</mark>") : t;
+}
+function render() {
+  const q = $("q").value.trim(), ws = words().map(norm);
+  const shown = deals.filter((d) => (cat === "전체" || d.category === cat) && ws.every((w) => norm(d.title + d.shop).includes(w)));
+  $("box").classList.toggle("has-text", $("q").value.length > 0);
+  $("notice").innerHTML = (sample ? "<b>샘플 화면</b> · 실제 딜이 아니에요 · " : "") + (q ? `'${esc(q)}' 검색 결과 ${shown.length}건` : `최근 딜 ${shown.length}건`);
+  $("list").innerHTML = shown.length ? shown.map((d) => `
+    <a class="deal${d.ended ? " ended" : ""}" href="${esc(d.url)}" target="_blank" rel="noopener">
+      <div class="meta"><span class="shop">${esc(d.shop)}</span><span>${ago(d.postedAt)}</span>${d.ended ? '<span class="end">종료</span>' : ""}<span class="src">${esc(d.source)}</span></div>
+      <p class="title">${mark(d.title)}</p>
+      <div class="bottom"><span class="price">${esc(d.price)}</span><span class="ship">${esc(d.ship)}</span>
+        <span class="stats"><span>💬 ${d.comments ?? 0}</span><span>👍 ${d.likes ?? 0}</span></span></div>
+    </a>`).join("")
+    : `<div class="empty">${q ? `'${esc(q)}' 관련 딜이 아직 없어요.<br>다른 검색어로 찾아보세요.` : "이 분류에는 아직 딜이 없어요."}</div>`;
+}
+function chips() { $("chips").innerHTML = CATS.map((c) => `<button class="chip${c === cat ? " on" : ""}" data-c="${c}">${c}</button>`).join(""); }
+$("chips").onclick = (e) => { const c = e.target.dataset.c; if (c) { cat = c; chips(); render(); } };
+$("q").oninput = render;
+$("clear").onclick = () => { $("q").value = ""; $("q").focus(); render(); };
+
+(async () => {
+  try {
+    const r = await fetch("deals.json", { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const data = await r.json();
+    deals = data.deals; sample = false;
+    $("updated").textContent = "업데이트 " + new Date(data.updatedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+  } catch { deals = SAMPLE; $("updated").textContent = "샘플 데이터"; }
+  chips(); render();
+})();
+</script>
+</body>
+</html>
