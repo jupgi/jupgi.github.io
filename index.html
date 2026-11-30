@@ -30,7 +30,7 @@
   .chip.on { background:var(--text); border-color:var(--text); color:#fff; }
   .notice { margin:12px 2px 4px; font-size:12px; color:var(--sub); }
   .list { display:flex; flex-direction:column; gap:10px; margin-top:8px; }
-  .deal { display:block; width:100%; text-align:left; font:inherit; background:var(--card); border-radius:16px; padding:14px 16px; color:inherit; border:1px solid transparent; cursor:pointer; }
+  .deal { display:block; width:100%; text-align:left; font:inherit; box-sizing:border-box; background:var(--card); border-radius:16px; padding:14px 16px; color:inherit; border:1px solid transparent; cursor:pointer; }
   .deal:active { border-color:var(--line); background:#fafafa; }
   .deal.ended { opacity:.45; }
   .meta { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--sub); margin-bottom:6px; }
@@ -86,6 +86,16 @@
   .past li.me .pp { color:var(--point); }
   .past li.low .pp::before { content:"최저 "; font-size:10px; color:var(--good); font-weight:700; }
   .loading { color:var(--sub); font-size:13px; padding:16px 0; text-align:center; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+  .tag { font-size:12px; color:#4a6fa5; background:#eef3fb; border-radius:6px; padding:3px 8px; cursor:pointer; }
+  .tag:active { background:#dde7f7; }
+  .src b { color:var(--text); font-weight:600; }
+  .d-tags { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 2px; }
+  .d-tag { display:flex; align-items:center; border-radius:999px; background:#eef3fb; overflow:hidden; font-size:13px; }
+  .d-tag span { padding:6px 4px 6px 11px; color:#4a6fa5; cursor:pointer; }
+  .d-tag button { border:0; background:none; padding:6px 10px 6px 6px; cursor:pointer; font-size:13px; }
+  .also { margin:10px 0 0; font-size:13px; color:var(--sub); }
+  .also a { color:var(--text); font-weight:600; margin-left:6px; }
   .bell { border:0; background:var(--card); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:600; color:var(--text); cursor:pointer; box-shadow:0 0 0 1px var(--line) inset; }
   .brand-r { display:flex; align-items:center; gap:10px; }
   .alert-btn { display:block; width:100%; margin:10px 0 4px; padding:13px; border-radius:14px; border:1.5px solid #229ed9; background:#fff; color:#229ed9; font-weight:700; font-size:15px; cursor:pointer; }
@@ -120,7 +130,7 @@
   </header>
   <p class="notice" id="notice"></p>
   <main class="list" id="list"><div class="loading">딜을 불러오는 중…</div></main>
-  <footer>딜 정보는 뽐뿌 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.<br><a href="#" id="footAlert" style="color:inherit">🔔 텔레그램 키워드 알림 받기</a></footer>
+  <footer>딜 출처: 뽐뿌 · 클리앙 · 루리웹. 자세한 내용은 각 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.<br><a href="#" id="footAlert" style="color:inherit">🔔 텔레그램 키워드 알림 받기</a></footer>
 </div>
 
 <div class="dim" id="dim"></div>
@@ -138,7 +148,21 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = (s) => String(s).toLowerCase().replace(/\s+/g, "");
 const won = (n) => n ? n.toLocaleString("ko-KR") + "원" : "-";
-const urlOf = (d) => d.url || `https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=${d.id}`;
+const SRC = { ppomppu: "뽐뿌", clien: "클리앙", ruliweb: "루리웹" };
+const SRC_URL = {
+  ppomppu: (n) => `https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=${n}`,
+  clien: (n) => `https://www.clien.net/service/board/jirum/${n}`,
+  ruliweb: (n) => `https://bbs.ruliweb.com/market/board/1020/read/${n}`,
+};
+// 예전 형식(숫자 id) 딜도 새 형식으로 맞춰요
+const fix = (d) => typeof d.id === "number" ? { ...d, source: "ppomppu", no: d.id, id: `ppomppu:${d.id}` } : { ...d, source: d.source || d.id.split(":")[0], no: d.no || +d.id.split(":")[1] };
+const urlOf = (d) => (SRC_URL[d.source] || SRC_URL.ppomppu)(d.no);
+// '제로콜라'로 찾으면 '코카콜라 제로'처럼 순서가 바뀐 제목도 찾아요
+function hit(hay, w) {
+  if (hay.includes(w)) return true;
+  if (w.length >= 4) for (let i = 2; i <= w.length - 2; i++) if (hay.includes(w.slice(0, i)) && hay.includes(w.slice(i))) return true;
+  return false;
+}
 const words = () => $("q").value.trim().split(/\s+/).filter(Boolean);
 
 function ago(iso) {
@@ -194,23 +218,54 @@ const unitText = (u) => u ? `${u.label} ${Math.round(u.value).toLocaleString("ko
 /* ---------- 목록 ---------- */
 function render() {
   const q = $("q").value.trim(), ws = words().map(norm);
-  const shown = deals.filter((d) => (cat === "전체" || d.category === cat) && ws.every((w) => norm(d.name + d.shop).includes(w)));
+  const shown = groups.filter((d) => (cat === "전체" || d.category === cat) && ws.every((w) => hit(norm(d.name + d.shop), w)));
   $("box").classList.toggle("has-text", $("q").value.length > 0);
   $("notice").textContent = q ? `'${q}' 검색 결과 ${shown.length}건 · 최근 7일` : `최근 7일 딜 ${shown.length}건 · 눌러서 30일 가격 비교`;
   $("list").innerHTML = shown.length ? shown.slice(0, 300).map((d) => `
-    <button class="deal${d.ended ? " ended" : ""}" data-id="${d.id}">
-      <div class="meta"><span class="shop">${esc(d.shop)}</span><span>${ago(d.postedAt)}</span>${d.ended ? '<span class="end">종료</span>' : ""}<span class="src">뽐뿌</span></div>
+    <div class="deal${d.ended ? " ended" : ""}" data-id="${esc(d.id)}" role="button" tabindex="0">
+      <div class="meta"><span class="shop">${esc(d.shop)}</span><span>${ago(d.postedAt)}</span>${d.ended ? '<span class="end">종료</span>' : ""}<span class="src">${[d, ...(d.also || [])].map((x) => SRC[x.source] || x.source).join(" · ")}</span></div>
       <p class="title">${mark(d.name)}</p>
       <div class="bottom"><span class="price">${esc(d.price || "가격 확인")}</span><span class="ship">${esc(d.ship)}${unitPrice(d) ? `<b class="unit">${unitText(unitPrice(d))}</b>` : ""}</span>
         <span class="stats"><span>💬 ${d.comments ?? 0}</span><span>👍 ${d.likes ?? 0}</span></span></div>
-    </button>`).join("")
+      ${tagsOf(d).length ? `<div class="tags">${tagsOf(d).map((t) => `<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join("")}</div>` : ""}
+    </div>`).join("")
     : `<div class="empty">${q ? `'${esc(q)}' 관련 딜이 최근 7일엔 없어요.<br>다른 검색어로 찾아보세요.` : "이 분류에는 아직 딜이 없어요."}</div>`;
 }
 function chips() { $("chips").innerHTML = CATS.map((c) => `<button class="chip${c === cat ? " on" : ""}" data-c="${c}">${c}</button>`).join(""); }
 $("chips").onclick = (e) => { const c = e.target.dataset.c; if (c) { cat = c; chips(); render(); } };
 $("q").oninput = render;
 $("clear").onclick = () => { $("q").value = ""; $("q").focus(); render(); };
-$("list").onclick = (e) => { const b = e.target.closest(".deal"); if (b) openDeal(+b.dataset.id); };
+$("list").onclick = (e) => {
+  const t = e.target.closest(".tag");
+  if (t) { searchTag(t.dataset.tag); return; }
+  const b = e.target.closest(".deal"); if (b) openDeal(b.dataset.id);
+};
+$("list").onkeydown = (e) => { if (e.key === "Enter" && e.target.classList.contains("deal")) openDeal(e.target.dataset.id); };
+function searchTag(t) {
+  $("q").value = t; cat = "전체"; chips(); render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+// 상품명에서 핵심 단어 2~3개를 태그로 뽑아요
+const tagCache = new Map();
+function tagsOf(d) {
+  if (!tagCache.has(d.id)) tagCache.set(d.id, [...new Set(keywords(d.name).filter((w) => !/^[a-z]{1,2}$/i.test(w) && !/(의|및|용|외)$/.test(w) && w !== d.shop))].slice(0, 3));
+  return tagCache.get(d.id);
+}
+// 여러 사이트에 같은 딜이 올라오면 하나로 묶어요 (가격이 같고 상품명이 비슷하면 같은 딜)
+let groups = [];
+function groupDeals(list) {
+  const out = [];
+  const words = (d) => new Set(keywords(d.name).map(norm).concat((d.name.match(/[a-z0-9]{3,}/gi) || []).map(norm)));
+  for (const d of list) {
+    const w = words(d);
+    const g = d.priceValue && out.find((x) => x.source !== d.source && !(x.also || []).some((y) => y.source === d.source)
+      && x.priceValue === d.priceValue && Math.abs(new Date(x.postedAt) - new Date(d.postedAt)) < 2 * 864e5
+      && (() => { const xw = x._w; let same = 0; w.forEach((k) => xw.has(k) && same++); return same / Math.max(1, Math.min(w.size, xw.size)) >= 0.6; })());
+    if (g) (g.also = g.also || []).push(d);
+    else out.push({ ...d, _w: w });
+  }
+  return out;
+}
 
 /* ---------- 30일 보관함 ---------- */
 let archivePromise = null;
@@ -223,7 +278,7 @@ function loadArchive() {
     const want = [key(now), key(prev)].filter((m) => idx.months.includes(m));
     const parts = await Promise.all(want.map((m) => fetch(`archive/${m}.json`).then((r) => r.json())));
     const cutoff = Date.now() - 30 * 864e5;
-    return parts.flatMap((p) => p.deals).filter((d) => new Date(d.postedAt) >= cutoff);
+    return parts.flatMap((p) => p.deals).map(fix).filter((d) => new Date(d.postedAt) >= cutoff);
   })().catch((e) => { archivePromise = null; throw e; });
   return archivePromise;
 }
@@ -235,7 +290,7 @@ function keywords(name) {
 function findSimilar(all, term) {
   const ws = term.split(/\s+/).filter(Boolean).map(norm);
   if (!ws.length) return [];
-  return all.filter((d) => ws.every((w) => norm(d.name).includes(w)));
+  return all.filter((d) => ws.every((w) => hit(norm(d.name), w)));
 }
 function autoTerm(all, d) {
   const ks = keywords(d.name);
@@ -249,7 +304,7 @@ function autoTerm(all, d) {
 /* ---------- 상세 시트 ---------- */
 let current = null;
 function openDeal(id) {
-  current = deals.find((d) => d.id === id);
+  current = groups.find((d) => d.id === id || (d.also || []).some((x) => x.id === id)) || deals.find((d) => d.id === id);
   if (!current) return;
   const d = current;
   $("sheetBody").innerHTML = `
@@ -258,7 +313,9 @@ function openDeal(id) {
     <div class="d-price">${esc(d.price || "가격 확인 필요")}</div>
     <div class="d-sub">${esc(d.ship || "")}${d.ship ? " · " : ""}💬 ${d.comments ?? 0} · 👍 ${d.likes ?? 0}</div>
     ${unitPrice(d) ? `<div class="d-unit">${unitText(unitPrice(d))}</div>` : ""}
-    <a class="go" href="${esc(urlOf(d))}" target="_blank" rel="noopener">뽐뿌 원문 보기 →</a>
+    ${tagsOf(d).length ? `<div class="d-tags">${tagsOf(d).map((t) => `<span class="d-tag"><span data-search="${esc(t)}">#${esc(t)}</span><button data-bell="${esc(t)}" aria-label="${esc(t)} 알림 받기">🔔</button></span>`).join("")}</div>` : ""}
+    <a class="go" href="${esc(urlOf(d))}" target="_blank" rel="noopener">${SRC[d.source] || "원문"} 원문 보기 →</a>
+    ${(d.also || []).length ? `<p class="also">같은 딜:${d.also.map((x) => `<a href="${esc(urlOf(x))}" target="_blank" rel="noopener">${SRC[x.source]} 원문</a>`).join("")}</p>` : ""}
     <button class="alert-btn" id="alertThis">🔔 이 상품 새 딜 알림 받기</button>
     <div class="sec">
       <h2>최근 30일 비슷한 딜</h2>
@@ -267,6 +324,8 @@ function openDeal(id) {
     </div>`;
   $("termForm").onsubmit = (e) => { e.preventDefault(); compare($("term").value.trim()); $("term").blur(); };
   $("alertThis").onclick = () => openAlert([$("term").value.trim() || keywords(d.name).slice(0, 2).join(" ")].filter(Boolean));
+  $("sheetBody").querySelectorAll("[data-bell]").forEach((b) => b.onclick = () => openAlert([b.dataset.bell]));
+  $("sheetBody").querySelectorAll("[data-search]").forEach((b) => b.onclick = () => { closeSheet(); searchTag(b.dataset.search); });
   $("sheet").classList.add("on"); $("dim").classList.add("on"); document.body.classList.add("lock");
   $("sheet").scrollTop = 0;
   if (!history.state?.sheet) history.pushState({ sheet: 1 }, "");
@@ -329,7 +388,7 @@ async function compare(term) {
     <p class="hint">제목에 '${esc(term)}'가 모두 들어간 딜이에요.${mine ? ` 용량·개수가 달라도 ${unitLabel} 가격으로 맞춰 비교했어요.${skipped ? ` 용량을 읽지 못한 ${skipped}건은 비교에서 뺐어요.` : ""}` : " 용량·수량이 다를 수 있으니 제목을 꼭 확인하세요."}</p>
     <ul class="past">${list.slice(0, 60).map((x) => { const v = valOf(x); return `
       <li class="${x.id === d.id ? "me" : ""}${lowIds.has(x.id) ? " low" : ""}"><a href="${esc(urlOf(x))}" target="_blank" rel="noopener">
-        <span class="pn">${esc(x.name)}<small>${md(x.postedAt)} · ${esc(x.shop)}${x.ended ? " · 종료" : ""}${x.id === d.id ? " · 지금 보는 딜" : ""}${mine && x.priceValue ? " · 총 " + won(x.priceValue) : ""}</small></span>
+        <span class="pn">${esc(x.name)}<small>${md(x.postedAt)} · ${SRC[x.source] || ""} · ${esc(x.shop)}${x.ended ? " · 종료" : ""}${x.id === d.id ? " · 지금 보는 딜" : ""}${mine && x.priceValue ? " · 총 " + won(x.priceValue) : ""}</small></span>
         <span class="pp">${v ? fmt(v) : esc(x.price || "-")}</span></a></li>`; }).join("")}</ul>`;
 }
 
@@ -363,7 +422,7 @@ function openAlert(preset = []) {
   current = null;
   $("sheetBody").innerHTML = `
     <p class="a-title">🔔 키워드 알림 받기</p>
-    <p class="a-desc">키워드가 들어간 새 핫딜이 뽐뿌에 올라오면 텔레그램으로 알려드려요. 가입 없이 텔레그램만 있으면 돼요.</p>
+    <p class="a-desc">키워드가 들어간 새 핫딜이 뽐뿌·클리앙·루리웹에 올라오면 텔레그램으로 알려드려요. 가입 없이 텔레그램만 있으면 돼요.</p>
     <form class="kw-row" id="kwForm"><input id="kwInput" placeholder="예: 제로콜라, 삼다수" maxlength="40" enterkeyhint="done"><button>추가</button></form>
     <div class="kws" id="kws"></div>
     <button class="tg" id="tgGo">✈️ 텔레그램으로 알림 받기</button>
@@ -412,12 +471,13 @@ document.addEventListener("input", (e) => { if (e.target.id === "kwInput") rende
 
 /* 텔레그램 알림의 '30일 가격 비교' 버튼 → #deal-번호 로 들어오면 그 딜을 바로 열어요 */
 async function openFromHash() {
-  const m = /^#deal-(\d+)$/.exec(location.hash);
+  const m = /^#deal-(.+)$/.exec(location.hash);
   if (!m) return;
-  const id = +m[1];
+  let id = decodeURIComponent(m[1]);
+  if (/^\d+$/.test(id)) id = `ppomppu:${id}`;
   history.replaceState(null, "", location.pathname + location.search);
   if (!deals.some((d) => d.id === id)) {
-    try { const old = (await loadArchive()).find((d) => d.id === id); if (old) deals.push(old); } catch {}
+    try { const old = (await loadArchive()).find((d) => d.id === id); if (old) { deals.push(old); groups.push(old); } } catch {}
   }
   openDeal(id);
 }
@@ -428,7 +488,8 @@ async function openFromHash() {
     const r = await fetch("deals.json", { cache: "no-store" });
     if (!r.ok) throw 0;
     const data = await r.json();
-    deals = data.deals.map((d) => ({ ...d, name: d.name || d.title || "" }));
+    deals = data.deals.map((d) => fix({ ...d, name: d.name || d.title || "" }));
+    groups = groupDeals(deals);
     $("updated").textContent = "업데이트 " + new Date(data.updatedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
   } catch {
     $("list").innerHTML = '<div class="empty">딜 목록을 불러오지 못했어요.<br>잠시 뒤 새로고침해 주세요.</div>';
