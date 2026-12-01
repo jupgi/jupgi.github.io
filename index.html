@@ -346,6 +346,11 @@ const COUPANG_PARTNERS_URL = "https://link.coupang.com/a/i7oeQLnja0";
 function coupangUrl(d) {
   return COUPANG_PARTNERS_URL;
 }
+// 상품명으로 정확한 검색 결과를 보여주는 링크예요 (추적은 안 되지만 정확해요)
+function coupangSearchUrl(d) {
+  const term = keywords(d.name).slice(0, 3).join(" ") || d.name;
+  return `https://www.coupang.com/np/search?q=${encodeURIComponent(term)}`;
+}
 function findSimilar(all, term) {
   const ws = term.split(/\s+/).filter(Boolean).map(norm);
   if (!ws.length) return [];
@@ -376,6 +381,7 @@ function openDeal(id) {
     <a class="go" href="${esc(urlOf(d))}" target="_blank" rel="noopener">${SRC[d.source] || "원문"} 원문 보기 →</a>
     <a class="go coupang" href="${esc(coupangUrl(d))}" target="_blank" rel="noopener">🛒 쿠팡 특가 더 보러가기</a>
     <p class="hint" style="text-align:center">이 링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="hint" style="text-align:center"><a href="${esc(coupangSearchUrl(d))}" target="_blank" rel="noopener" style="color:#4c00bd;font-weight:600">🔍 쿠팡에서 이 상품 직접 검색해보기</a></p>
     ${(d.also || []).length ? `<p class="also">같은 딜:${d.also.map((x) => `<a href="${esc(urlOf(x))}" target="_blank" rel="noopener">${SRC[x.source]} 원문</a>`).join("")}</p>` : ""}
     <button class="alert-btn" id="alertThis">🔔 이 상품 새 딜 알림 받기</button>
     <div class="sec">
