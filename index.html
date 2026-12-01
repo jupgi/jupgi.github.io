@@ -30,161 +30,161 @@
 <meta name="twitter:description" content="뽐뿌·클리앙·루리웹 핫딜을 모아보고, 30일 가격을 비교하고, 키워드 알림을 받아요.">
 <meta name="twitter:image" content="https://jupgi.github.io/icons/og-image.png">
 <style>
-  :root { --bg:#f6f6f8; --card:#fff; --text:#1d1d1f; --sub:#8a8a8e; --line:#ececf0; --point:#ff5a36; --point-soft:#fff1ed; --good:#12a150; --good-soft:#e8f7ee; --bad:#d64545; --bad-soft:#fdecec; }
-  * { box-sizing:border-box; }
-  html, body { margin:0; background:var(--bg); color:var(--text);
-    font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; }
-  body.lock { overflow:hidden; }
-  .wrap { max-width:640px; margin:0 auto; padding:0 16px 40px; }
-  header { position:sticky; top:0; z-index:5; background:var(--bg); padding:calc(14px + env(safe-area-inset-top)) 0 10px; }
-  .brand { display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 12px; }
-  .brand h1 { margin:0; font-size:22px; letter-spacing:-0.03em; }
-  .brand h1 b { color:var(--point); }
-  .brand small { color:var(--sub); font-size:12px; }
-  #brandTitle { cursor:default; user-select:none; }
-  .admin-dim { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:60; }
-  .admin-panel { position:fixed; left:12px; right:12px; bottom:12px; max-width:420px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.2); z-index:61; }
-  .admin-panel h3 { margin:0 0 12px; font-size:15px; display:flex; justify-content:space-between; align-items:center; }
-  .admin-panel .close { background:none; border:0; color:var(--sub); font-size:18px; cursor:pointer; padding:0; line-height:1; }
-  .admin-panel .row { display:flex; justify-content:space-between; margin:6px 0; font-size:13px; color:var(--sub); }
-  .admin-panel .row b { color:var(--text); font-size:14px; }
-  .admin-panel .sales-edit { display:flex; gap:8px; margin-top:12px; }
-  .admin-panel .sales-edit input { flex:1; min-width:0; border:1.5px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; }
-  .admin-panel .sales-edit button { border:0; background:var(--point); color:#fff; padding:0 14px; border-radius:8px; font-weight:600; cursor:pointer; }
-  .admin-panel .err { color:var(--bad); font-size:13px; margin-top:8px; }
-  .search { display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:0 14px; height:50px; }
-  .search:focus-within { border-color:var(--point); }
-  .search svg { flex:none; color:var(--sub); }
-  .search input { flex:1; min-width:0; border:0; outline:0; font-size:16px; background:transparent; color:var(--text); }
-  .search input::-webkit-search-cancel-button { display:none; }
-  .search button { border:0; background:none; color:var(--sub); font-size:16px; padding:4px; cursor:pointer; display:none; }
-  .search.has-text button { display:block; }
-  .chips { display:flex; gap:8px; overflow-x:auto; padding:12px 2px 2px; scrollbar-width:none; }
-  .chips::-webkit-scrollbar { display:none; }
-  .chip { flex:none; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:7px 13px; font-size:14px; cursor:pointer; }
-  .chip.on { background:var(--text); border-color:var(--text); color:#fff; }
-  .sortrow { display:flex; justify-content:flex-end; gap:4px; margin-top:8px; }
-  .sort { border:0; background:none; color:var(--sub); font-size:12px; font-weight:600; padding:5px 9px; border-radius:8px; cursor:pointer; }
-  .sort.on { background:var(--point-soft); color:var(--point); }
-  .notice { margin:12px 2px 4px; font-size:12px; color:var(--sub); }
-  .list { display:flex; flex-direction:column; gap:10px; margin-top:8px; }
-  .deal { display:block; width:100%; text-align:left; font:inherit; box-sizing:border-box; background:var(--card); border-radius:16px; padding:14px 16px; color:inherit; border:1px solid transparent; cursor:pointer; }
-  .deal:active { border-color:var(--line); background:#fafafa; }
-  .deal.ended { opacity:.45; }
-  .meta { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--sub); margin-bottom:6px; }
-  .shop { background:var(--point-soft); color:var(--point); font-weight:600; padding:2px 7px; border-radius:6px; }
-  .src { margin-left:auto; }
-  .end { font-size:11px; font-weight:600; color:#fff; background:#9a9aa0; padding:2px 6px; border-radius:5px; }
-  .title { font-size:15px; line-height:1.4; margin:0 0 8px; word-break:keep-all; }
-  .title mark { background:#ffe58a; color:inherit; border-radius:3px; }
-  .bottom { display:flex; align-items:center; gap:10px; }
-  .price { font-size:17px; font-weight:700; letter-spacing:-0.02em; }
-  .ship { font-size:12px; color:var(--sub); }
-  .unit { display:block; font-weight:600; color:#3a3a3c; font-size:12px; margin-top:1px; }
-  .d-unit { display:inline-block; margin-top:8px; background:#f1f1f4; border-radius:8px; padding:4px 9px; font-size:13px; font-weight:600; }
-  .stats { margin-left:auto; display:flex; gap:10px; font-size:12px; color:var(--sub); }
-  .empty { text-align:center; color:var(--sub); padding:60px 0; font-size:14px; line-height:1.6; }
-  footer { text-align:center; color:var(--sub); font-size:11px; margin-top:28px; line-height:1.6; }
+:root { --bg:#f6f6f8; --card:#fff; --text:#1d1d1f; --sub:#8a8a8e; --line:#ececf0; --point:#ff5a36; --point-soft:#fff1ed; --good:#12a150; --good-soft:#e8f7ee; --bad:#d64545; --bad-soft:#fdecec; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--text);
+font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; }
+body.lock { overflow:hidden; }
+.wrap { max-width:640px; margin:0 auto; padding:0 16px 40px; }
+header { position:sticky; top:0; z-index:5; background:var(--bg); padding:calc(14px + env(safe-area-inset-top)) 0 10px; }
+.brand { display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 12px; }
+.brand h1 { margin:0; font-size:22px; letter-spacing:-0.03em; }
+.brand h1 b { color:var(--point); }
+.brand small { color:var(--sub); font-size:12px; }
+#brandTitle { cursor:default; user-select:none; }
+.admin-dim { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:60; }
+.admin-panel { position:fixed; left:12px; right:12px; bottom:12px; max-width:420px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.2); z-index:61; }
+.admin-panel h3 { margin:0 0 12px; font-size:15px; display:flex; justify-content:space-between; align-items:center; }
+.admin-panel .close { background:none; border:0; color:var(--sub); font-size:18px; cursor:pointer; padding:0; line-height:1; }
+.admin-panel .row { display:flex; justify-content:space-between; margin:6px 0; font-size:13px; color:var(--sub); }
+.admin-panel .row b { color:var(--text); font-size:14px; }
+.admin-panel .sales-edit { display:flex; gap:8px; margin-top:12px; }
+.admin-panel .sales-edit input { flex:1; min-width:0; border:1.5px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; }
+.admin-panel .sales-edit button { border:0; background:var(--point); color:#fff; padding:0 14px; border-radius:8px; font-weight:600; cursor:pointer; }
+.admin-panel .err { color:var(--bad); font-size:13px; margin-top:8px; }
+.search { display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:0 14px; height:50px; }
+.search:focus-within { border-color:var(--point); }
+.search svg { flex:none; color:var(--sub); }
+.search input { flex:1; min-width:0; border:0; outline:0; font-size:16px; background:transparent; color:var(--text); }
+.search input::-webkit-search-cancel-button { display:none; }
+.search button { border:0; background:none; color:var(--sub); font-size:16px; padding:4px; cursor:pointer; display:none; }
+.search.has-text button { display:block; }
+.chips { display:flex; gap:8px; overflow-x:auto; padding:12px 2px 2px; scrollbar-width:none; }
+.chips::-webkit-scrollbar { display:none; }
+.chip { flex:none; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:7px 13px; font-size:14px; cursor:pointer; }
+.chip.on { background:var(--text); border-color:var(--text); color:#fff; }
+.sortrow { display:flex; justify-content:flex-end; gap:4px; margin-top:8px; }
+.sort { border:0; background:none; color:var(--sub); font-size:12px; font-weight:600; padding:5px 9px; border-radius:8px; cursor:pointer; }
+.sort.on { background:var(--point-soft); color:var(--point); }
+.notice { margin:12px 2px 4px; font-size:12px; color:var(--sub); }
+.list { display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+.deal { display:block; width:100%; text-align:left; font:inherit; box-sizing:border-box; background:var(--card); border-radius:16px; padding:14px 16px; color:inherit; border:1px solid transparent; cursor:pointer; }
+.deal:active { border-color:var(--line); background:#fafafa; }
+.deal.ended { opacity:.45; }
+.meta { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--sub); margin-bottom:6px; }
+.shop { background:var(--point-soft); color:var(--point); font-weight:600; padding:2px 7px; border-radius:6px; }
+.src { margin-left:auto; }
+.end { font-size:11px; font-weight:600; color:#fff; background:#9a9aa0; padding:2px 6px; border-radius:5px; }
+.title { font-size:15px; line-height:1.4; margin:0 0 8px; word-break:keep-all; }
+.title mark { background:#ffe58a; color:inherit; border-radius:3px; }
+.bottom { display:flex; align-items:center; gap:10px; }
+.price { font-size:17px; font-weight:700; letter-spacing:-0.02em; }
+.ship { font-size:12px; color:var(--sub); }
+.unit { display:block; font-weight:600; color:#3a3a3c; font-size:12px; margin-top:1px; }
+.d-unit { display:inline-block; margin-top:8px; background:#f1f1f4; border-radius:8px; padding:4px 9px; font-size:13px; font-weight:600; }
+.stats { margin-left:auto; display:flex; gap:10px; font-size:12px; color:var(--sub); }
+.empty { text-align:center; color:var(--sub); padding:60px 0; font-size:14px; line-height:1.6; }
+footer { text-align:center; color:var(--sub); font-size:11px; margin-top:28px; line-height:1.6; }
 
-  /* 상세 시트 */
-  .dim { position:fixed; inset:0; background:rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .2s; z-index:20; }
-  .dim.on { opacity:1; pointer-events:auto; }
-  .sheet { position:fixed; left:0; right:0; bottom:0; z-index:21; max-width:640px; margin:0 auto; background:var(--card);
-    border-radius:20px 20px 0 0; max-height:92vh; overflow-y:auto; transform:translateY(100%); transition:transform .25s ease;
-    padding:10px 18px calc(24px + env(safe-area-inset-bottom)); }
-  .sheet.on { transform:none; }
-  .grab { width:40px; height:5px; border-radius:3px; background:#ddd; margin:0 auto 12px; }
-  .close { position:absolute; top:10px; right:12px; border:0; background:#f1f1f4; width:32px; height:32px; border-radius:50%; font-size:15px; color:var(--sub); cursor:pointer; }
-  .d-name { font-size:18px; line-height:1.4; margin:8px 0 10px; word-break:keep-all; font-weight:600; }
-  .d-price { font-size:26px; font-weight:800; letter-spacing:-0.03em; }
-  .d-sub { font-size:13px; color:var(--sub); margin-top:4px; }
-  .go { display:block; text-align:center; margin:16px 0 4px; padding:14px; border-radius:14px; background:var(--text); color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
-  .go.coupang { background:#fff; color:#4c00bd; border:1.5px solid #4c00bd; margin-top:8px; }
-  .sec { margin-top:22px; padding-top:18px; border-top:8px solid var(--bg); margin-left:-18px; margin-right:-18px; padding-left:18px; padding-right:18px; }
-  .sec h2 { font-size:16px; margin:0 0 10px; }
-  .term { display:flex; gap:8px; }
-  .term input { flex:1; min-width:0; font-size:15px; border:1.5px solid var(--line); border-radius:10px; padding:9px 11px; outline:0; }
-  .term input:focus { border-color:var(--point); }
-  .term button { border:0; background:var(--point); color:#fff; border-radius:10px; padding:0 14px; font-size:14px; font-weight:600; cursor:pointer; }
-  .verdict { margin:14px 0 10px; padding:12px 14px; border-radius:12px; font-size:15px; font-weight:600; line-height:1.45; }
-  .verdict.good { background:var(--good-soft); color:var(--good); }
-  .verdict.bad { background:var(--bad-soft); color:var(--bad); }
-  .verdict.mid { background:#f1f1f4; color:var(--text); }
-  .verdict small { display:block; font-weight:400; font-size:12px; opacity:.85; margin-top:2px; }
-  .nums { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; }
-  .nums div { background:var(--bg); border-radius:10px; padding:10px; text-align:center; }
-  .nums b { display:block; font-size:15px; }
-  .nums span { font-size:11px; color:var(--sub); }
-  .chart { width:100%; height:auto; display:block; margin:6px 0 2px; }
-  .hint { font-size:11px; color:var(--sub); line-height:1.5; margin:6px 0 10px; }
-  .past { list-style:none; padding:0; margin:0; }
-  .past li a { display:flex; gap:10px; align-items:center; padding:11px 2px; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
-  .past .pn { flex:1; min-width:0; font-size:13px; line-height:1.35; }
-  .past .pn small { display:block; color:var(--sub); font-size:11px; margin-top:2px; }
-  .past .pp { font-weight:700; font-size:14px; white-space:nowrap; }
-  .past li.me .pp { color:var(--point); }
-  .past li.low .pp::before { content:"최저 "; font-size:10px; color:var(--good); font-weight:700; }
-  .loading { color:var(--sub); font-size:13px; padding:16px 0; text-align:center; }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
-  .tag { font-size:12px; color:#4a6fa5; background:#eef3fb; border-radius:6px; padding:3px 8px; cursor:pointer; }
-  .tag:active { background:#dde7f7; }
-  .src b { color:var(--text); font-weight:600; }
-  .d-tags { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 2px; }
-  .d-tag { display:flex; align-items:center; border-radius:999px; background:#eef3fb; overflow:hidden; font-size:13px; }
-  .d-tag span { padding:6px 4px 6px 11px; color:#4a6fa5; cursor:pointer; }
-  .d-tag button { border:0; background:none; padding:6px 10px 6px 6px; cursor:pointer; font-size:13px; }
-  .also { margin:10px 0 0; font-size:13px; color:var(--sub); }
-  .also a { color:var(--text); font-weight:600; margin-left:6px; }
-  .bell { border:0; background:var(--card); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:600; color:var(--text); cursor:pointer; box-shadow:0 0 0 1px var(--line) inset; }
-  .brand-r { display:flex; align-items:center; gap:10px; }
-  .alert-btn { display:block; width:100%; margin:10px 0 4px; padding:13px; border-radius:14px; border:1.5px solid #229ed9; background:#fff; color:#229ed9; font-weight:700; font-size:15px; cursor:pointer; }
-  .a-title { font-size:20px; font-weight:800; margin:8px 0 6px; }
-  .a-desc { font-size:14px; color:var(--sub); line-height:1.5; margin:0 0 16px; }
-  .kw-row { display:flex; gap:8px; }
-  .kw-row input { flex:1; min-width:0; font-size:16px; border:1.5px solid var(--line); border-radius:12px; padding:11px 12px; outline:0; }
-  .kw-row input:focus { border-color:var(--point); }
-  .kw-row button { border:0; background:var(--text); color:#fff; border-radius:12px; padding:0 16px; font-size:15px; font-weight:600; cursor:pointer; }
-  .kws { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; min-height:8px; }
-  .kw { background:var(--point-soft); color:var(--point); border-radius:999px; padding:6px 8px 6px 12px; font-size:14px; font-weight:600; display:flex; align-items:center; gap:4px; }
-  .kw button { border:0; background:none; color:var(--point); font-size:14px; cursor:pointer; padding:0 4px; }
-  .tg { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:16px 0 8px; padding:15px; border:0; border-radius:14px; background:#229ed9; color:#fff; font-size:16px; font-weight:700; cursor:pointer; text-decoration:none; }
-  .tg[disabled] { opacity:.45; cursor:default; }
-  .a-msg { font-size:13px; text-align:center; min-height:18px; margin:4px 0; }
-  .a-msg.err { color:var(--bad); }
-  .a-alt { text-align:center; font-size:13px; color:var(--sub); margin:6px 0 14px; }
-  .a-alt a { color:#229ed9; font-weight:600; }
-  .a-note { font-size:11px; color:var(--sub); line-height:1.6; background:var(--bg); border-radius:10px; padding:10px 12px; margin-top:10px; }
+/* 상세 시트 */
+.dim { position:fixed; inset:0; background:rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .2s; z-index:20; }
+.dim.on { opacity:1; pointer-events:auto; }
+.sheet { position:fixed; left:0; right:0; bottom:0; z-index:21; max-width:640px; margin:0 auto; background:var(--card);
+border-radius:20px 20px 0 0; max-height:92vh; overflow-y:auto; transform:translateY(100%); transition:transform .25s ease;
+padding:10px 18px calc(24px + env(safe-area-inset-bottom)); }
+.sheet.on { transform:none; }
+.grab { width:40px; height:5px; border-radius:3px; background:#ddd; margin:0 auto 12px; }
+.close { position:absolute; top:10px; right:12px; border:0; background:#f1f1f4; width:32px; height:32px; border-radius:50%; font-size:15px; color:var(--sub); cursor:pointer; }
+.d-name { font-size:18px; line-height:1.4; margin:8px 0 10px; word-break:keep-all; font-weight:600; }
+.d-price { font-size:26px; font-weight:800; letter-spacing:-0.03em; }
+.d-sub { font-size:13px; color:var(--sub); margin-top:4px; }
+.go { display:block; text-align:center; margin:16px 0 4px; padding:14px; border-radius:14px; background:var(--text); color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
+.go.coupang { background:#fff; color:#4c00bd; border:1.5px solid #4c00bd; margin-top:8px; }
+.sec { margin-top:22px; padding-top:18px; border-top:8px solid var(--bg); margin-left:-18px; margin-right:-18px; padding-left:18px; padding-right:18px; }
+.sec h2 { font-size:16px; margin:0 0 10px; }
+.term { display:flex; gap:8px; }
+.term input { flex:1; min-width:0; font-size:15px; border:1.5px solid var(--line); border-radius:10px; padding:9px 11px; outline:0; }
+.term input:focus { border-color:var(--point); }
+.term button { border:0; background:var(--point); color:#fff; border-radius:10px; padding:0 14px; font-size:14px; font-weight:600; cursor:pointer; }
+.verdict { margin:14px 0 10px; padding:12px 14px; border-radius:12px; font-size:15px; font-weight:600; line-height:1.45; }
+.verdict.good { background:var(--good-soft); color:var(--good); }
+.verdict.bad { background:var(--bad-soft); color:var(--bad); }
+.verdict.mid { background:#f1f1f4; color:var(--text); }
+.verdict small { display:block; font-weight:400; font-size:12px; opacity:.85; margin-top:2px; }
+.nums { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; }
+.nums div { background:var(--bg); border-radius:10px; padding:10px; text-align:center; }
+.nums b { display:block; font-size:15px; }
+.nums span { font-size:11px; color:var(--sub); }
+.chart { width:100%; height:auto; display:block; margin:6px 0 2px; }
+.hint { font-size:11px; color:var(--sub); line-height:1.5; margin:6px 0 10px; }
+.past { list-style:none; padding:0; margin:0; }
+.past li a { display:flex; gap:10px; align-items:center; padding:11px 2px; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
+.past .pn { flex:1; min-width:0; font-size:13px; line-height:1.35; }
+.past .pn small { display:block; color:var(--sub); font-size:11px; margin-top:2px; }
+.past .pp { font-weight:700; font-size:14px; white-space:nowrap; }
+.past li.me .pp { color:var(--point); }
+.past li.low .pp::before { content:"최저 "; font-size:10px; color:var(--good); font-weight:700; }
+.loading { color:var(--sub); font-size:13px; padding:16px 0; text-align:center; }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+.tag { font-size:12px; color:#4a6fa5; background:#eef3fb; border-radius:6px; padding:3px 8px; cursor:pointer; }
+.tag:active { background:#dde7f7; }
+.src b { color:var(--text); font-weight:600; }
+.d-tags { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 2px; }
+.d-tag { display:flex; align-items:center; border-radius:999px; background:#eef3fb; overflow:hidden; font-size:13px; }
+.d-tag span { padding:6px 4px 6px 11px; color:#4a6fa5; cursor:pointer; }
+.d-tag button { border:0; background:none; padding:6px 10px 6px 6px; cursor:pointer; font-size:13px; }
+.also { margin:10px 0 0; font-size:13px; color:var(--sub); }
+.also a { color:var(--text); font-weight:600; margin-left:6px; }
+.bell { border:0; background:var(--card); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:600; color:var(--text); cursor:pointer; box-shadow:0 0 0 1px var(--line) inset; }
+.brand-r { display:flex; align-items:center; gap:10px; }
+.alert-btn { display:block; width:100%; margin:10px 0 4px; padding:13px; border-radius:14px; border:1.5px solid #229ed9; background:#fff; color:#229ed9; font-weight:700; font-size:15px; cursor:pointer; }
+.a-title { font-size:20px; font-weight:800; margin:8px 0 6px; }
+.a-desc { font-size:14px; color:var(--sub); line-height:1.5; margin:0 0 16px; }
+.kw-row { display:flex; gap:8px; }
+.kw-row input { flex:1; min-width:0; font-size:16px; border:1.5px solid var(--line); border-radius:12px; padding:11px 12px; outline:0; }
+.kw-row input:focus { border-color:var(--point); }
+.kw-row button { border:0; background:var(--text); color:#fff; border-radius:12px; padding:0 16px; font-size:15px; font-weight:600; cursor:pointer; }
+.kws { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; min-height:8px; }
+.kw { background:var(--point-soft); color:var(--point); border-radius:999px; padding:6px 8px 6px 12px; font-size:14px; font-weight:600; display:flex; align-items:center; gap:4px; }
+.kw button { border:0; background:none; color:var(--point); font-size:14px; cursor:pointer; padding:0 4px; }
+.tg { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:16px 0 8px; padding:15px; border:0; border-radius:14px; background:#229ed9; color:#fff; font-size:16px; font-weight:700; cursor:pointer; text-decoration:none; }
+.tg[disabled] { opacity:.45; cursor:default; }
+.a-msg { font-size:13px; text-align:center; min-height:18px; margin:4px 0; }
+.a-msg.err { color:var(--bad); }
+.a-alt { text-align:center; font-size:13px; color:var(--sub); margin:6px 0 14px; }
+.a-alt a { color:#229ed9; font-weight:600; }
+.a-note { font-size:11px; color:var(--sub); line-height:1.6; background:var(--bg); border-radius:10px; padding:10px 12px; margin-top:10px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="brand"><h1 id="brandTitle">딜<b>줍기</b></h1><div class="brand-r"><small id="updated"></small><button class="bell" id="bell">🔔 키워드 알림</button></div></div>
-    <label class="search" id="box">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="찾는 상품 (예: 제로콜라)" autocomplete="off" enterkeyhint="search">
-      <button type="button" id="clear" aria-label="지우기">✕</button>
-    </label>
-    <nav class="chips" id="chips"></nav>
-    <div class="sortrow" id="sortrow">
-      <button class="sort" data-s="latest">🕐 최신순</button>
-      <button class="sort" data-s="popular">🔥 인기순</button>
-    </div>
-  </header>
-  <p class="notice" id="notice"></p>
-  <main class="list" id="list"><div class="loading">딜을 불러오는 중…</div></main>
-  <noscript>
-  <!-- SEO_SNAPSHOT_START -->
-  <!-- SEO_SNAPSHOT_END -->
-  </noscript>
-  <footer>딜 출처: 뽐뿌 · 클리앙 · 루리웹. 자세한 내용은 각 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.<br><a href="#" id="footAlert" style="color:inherit">🔔 텔레그램 키워드 알림 받기</a></footer>
+<header>
+<div class="brand"><h1 id="brandTitle">딜<b>줍기</b></h1><div class="brand-r"><small id="updated"></small><button class="bell" id="bell">🔔 키워드 알림</button></div></div>
+<label class="search" id="box">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="찾는 상품 (예: 제로콜라)" autocomplete="off" enterkeyhint="search">
+<button type="button" id="clear" aria-label="지우기">✕</button>
+</label>
+<nav class="chips" id="chips"></nav>
+<div class="sortrow" id="sortrow">
+<button class="sort" data-s="latest">🕐 최신순</button>
+<button class="sort" data-s="popular">🔥 인기순</button>
+</div>
+</header>
+<p class="notice" id="notice"></p>
+<main class="list" id="list"><div class="loading">딜을 불러오는 중…</div></main>
+<noscript>
+<!-- SEO_SNAPSHOT_START -->
+<!-- SEO_SNAPSHOT_END -->
+</noscript>
+<footer>딜 출처: 뽐뿌 · 클리앙 · 루리웹. 자세한 내용은 각 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.<br><a href="#" id="footAlert" style="color:inherit">🔔 텔레그램 키워드 알림 받기</a></footer>
 </div>
 
 <div class="dim" id="dim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true">
-  <div class="grab"></div>
-  <button class="close" id="close" aria-label="닫기">✕</button>
-  <div id="sheetBody"></div>
+<div class="grab"></div>
+<button class="close" id="close" aria-label="닫기">✕</button>
+<div id="sheetBody"></div>
 </section>
 
 <script>
@@ -199,289 +199,290 @@ const norm = (s) => String(s).toLowerCase().replace(/\s+/g, "");
 const won = (n) => n ? n.toLocaleString("ko-KR") + "원" : "-";
 const SRC = { ppomppu: "뽐뿌", clien: "클리앙", ruliweb: "루리웹" };
 const SRC_URL = {
-  ppomppu: (n) => `https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=${n}`,
-  clien: (n) => `https://www.clien.net/service/board/jirum/${n}`,
-  ruliweb: (n) => `https://bbs.ruliweb.com/market/board/1020/read/${n}`,
+ppomppu: (n) => `https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=${n}`,
+clien: (n) => `https://www.clien.net/service/board/jirum/${n}`,
+ruliweb: (n) => `https://bbs.ruliweb.com/market/board/1020/read/${n}`,
 };
 // 예전 형식(숫자 id) 딜도 새 형식으로 맞춰요
 const fix = (d) => typeof d.id === "number" ? { ...d, source: "ppomppu", no: d.id, id: `ppomppu:${d.id}` } : { ...d, source: d.source || d.id.split(":")[0], no: d.no || +d.id.split(":")[1] };
 const urlOf = (d) => (SRC_URL[d.source] || SRC_URL.ppomppu)(d.no);
 // '제로콜라'로 찾으면 '코카콜라 제로'처럼 순서가 바뀐 제목도 찾아요
 function hit(hay, w) {
-  if (hay.includes(w)) return true;
-  if (w.length >= 4) for (let i = 2; i <= w.length - 2; i++) if (hay.includes(w.slice(0, i)) && hay.includes(w.slice(i))) return true;
-  return false;
+if (hay.includes(w)) return true;
+if (w.length >= 4) for (let i = 2; i <= w.length - 2; i++) if (hay.includes(w.slice(0, i)) && hay.includes(w.slice(i))) return true;
+return false;
 }
 const words = () => $("q").value.trim().split(/\s+/).filter(Boolean);
 
 function ago(iso) {
-  const m = Math.max(0, Math.floor((Date.now() - new Date(iso)) / 60000));
-  return m < 1 ? "방금" : m < 60 ? m + "분 전" : m < 1440 ? Math.floor(m / 60) + "시간 전" : Math.floor(m / 1440) + "일 전";
+const m = Math.max(0, Math.floor((Date.now() - new Date(iso)) / 60000));
+return m < 1 ? "방금" : m < 60 ? m + "분 전" : m < 1440 ? Math.floor(m / 60) + "시간 전" : Math.floor(m / 1440) + "일 전";
 }
 const md = (iso) => { const d = new Date(iso); return `${d.getMonth() + 1}/${d.getDate()}`; };
 function mark(text) {
-  const ws = words().map((w) => esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const t = esc(text);
-  return ws.length ? t.replace(new RegExp("(" + ws.join("|") + ")", "gi"), "<mark>$1</mark>") : t;
+const ws = words().map((w) => esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+const t = esc(text);
+return ws.length ? t.replace(new RegExp("(" + ws.join("|") + ")", "gi"), "<mark>$1</mark>") : t;
 }
 
 /* ---------- 단가 (100ml당 · 100g당 · 1개당) ---------- */
 const UNIT_CNT = "개입|개|캔|병|팩|입|봉지|봉|ea|pet|박스|box|구|포|롤|매|장|정|알|미|마리";
 function unitInfo(name) {
-  const s = String(name).toLowerCase().replace(/[×*＊]/g, "x").replace(/(\d),(\d{3})/g, "$1$2");
-  const AM = /(\d+(?:\.\d+)?)\s*(ml|㎖|리터|l|ℓ|kg|㎏|g|그램)(?![a-wyz])/g;
-  const terms = []; let m;
-  while ((m = AM.exec(s))) {
-    let v = parseFloat(m[1]); const u = m[2];
-    const kind = /^(ml|㎖|리터|l|ℓ)$/.test(u) ? "ml" : "g";
-    if (/^(리터|l|ℓ|kg|㎏)$/.test(u)) v *= 1000;
-    const after = s.slice(AM.lastIndex, AM.lastIndex + 24);
-    const c = after.match(new RegExp(`^\\s*(?:x\\s*(\\d+)|(\\d+)\\s*(?:${UNIT_CNT})(?![가-힣]))((?:\\s*\\+\\s*\\d+\\s*(?:${UNIT_CNT})(?![가-힣]))*)`));
-    let cnt = c ? +(c[1] || c[2]) : null;
-    if (c && c[3]) for (const e of c[3].matchAll(/\d+/g)) cnt += +e[0];
-    terms.push({ kind, v, cnt });
-  }
-  if (terms.length) {
-    const kind = terms[0].kind, same = terms.filter((t) => t.kind === kind);
-    if (same.length === 1 && same[0].cnt == null) {
-      const rest = s.replace(AM, " ");
-      const cs = [...rest.matchAll(new RegExp(`(\\d+)\\s*(?:${UNIT_CNT})(?![가-힣])`, "g"))];
-      if (cs.length === 1) same[0].cnt = +cs[0][1];
-    }
-    if (new RegExp(`\\+\\s*\\d+(?:\\.\\d+)?(?!\\s*(?:ml|㎖|리터|l|ℓ|kg|㎏|g|그램|x|${UNIT_CNT}|\\d))`).test(s)) return null; // 단위 없는 +숫자는 헷갈려서 건너뛰어요
-    const total = same.reduce((a, t) => a + t.v * (t.cnt || 1), 0);
-    return total >= 10 ? { kind, total } : null;
-  }
-  const cs = [...s.matchAll(new RegExp(`(\\d+)\\s*(${UNIT_CNT})(?![가-힣])`, "g"))];
-  if (cs.length === 1 && +cs[0][1] > 1) return { kind: "ea", total: +cs[0][1], label: cs[0][2] };
-  return null;
+const s = String(name).toLowerCase().replace(/[×*＊]/g, "x").replace(/(\d),(\d{3})/g, "$1$2");
+const AM = /(\d+(?:\.\d+)?)\s*(ml|㎖|리터|l|ℓ|kg|㎏|g|그램)(?![a-wyz])/g;
+const terms = []; let m;
+while ((m = AM.exec(s))) {
+let v = parseFloat(m[1]); const u = m[2];
+const kind = /^(ml|㎖|리터|l|ℓ)$/.test(u) ? "ml" : "g";
+if (/^(리터|l|ℓ|kg|㎏)$/.test(u)) v *= 1000;
+const after = s.slice(AM.lastIndex, AM.lastIndex + 24);
+const c = after.match(new RegExp(`^\\s*(?:x\\s*(\\d+)|(\\d+)\\s*(?:${UNIT_CNT})(?![가-힣]))((?:\\s*\\+\\s*\\d+\\s*(?:${UNIT_CNT})(?![가-힣]))*)`));
+let cnt = c ? +(c[1] || c[2]) : null;
+if (c && c[3]) for (const e of c[3].matchAll(/\d+/g)) cnt += +e[0];
+terms.push({ kind, v, cnt });
+}
+if (terms.length) {
+const kind = terms[0].kind, same = terms.filter((t) => t.kind === kind);
+if (same.length === 1 && same[0].cnt == null) {
+const rest = s.replace(AM, " ");
+const cs = [...rest.matchAll(new RegExp(`(\\d+)\\s*(?:${UNIT_CNT})(?![가-힣])`, "g"))];
+if (cs.length === 1) same[0].cnt = +cs[0][1];
+}
+if (new RegExp(`\\+\\s*\\d+(?:\\.\\d+)?(?!\\s*(?:ml|㎖|리터|l|ℓ|kg|㎏|g|그램|x|${UNIT_CNT}|\\d))`).test(s)) return null; // 단위 없는 +숫자는 헷갈려서 건너뛰어요
+const total = same.reduce((a, t) => a + t.v * (t.cnt || 1), 0);
+return total >= 10 ? { kind, total } : null;
+}
+const cs = [...s.matchAll(new RegExp(`(\\d+)\\s*(${UNIT_CNT})(?![가-힣])`, "g"))];
+if (cs.length === 1 && +cs[0][1] > 1) return { kind: "ea", total: +cs[0][1], label: cs[0][2] };
+return null;
 }
 function unitPrice(d) {
-  if (!d.priceValue) return null;
-  const u = unitInfo(d.name); if (!u) return null;
-  if (u.kind === "ea") return { kind: "ea", value: d.priceValue / u.total, label: `1${u.label}당` };
-  return { kind: u.kind, value: (d.priceValue / u.total) * 100, label: `100${u.kind}당` };
+if (!d.priceValue) return null;
+const u = unitInfo(d.name); if (!u) return null;
+if (u.kind === "ea") return { kind: "ea", value: d.priceValue / u.total, label: `1${u.label}당` };
+return { kind: u.kind, value: (d.priceValue / u.total) * 100, label: `100${u.kind}당` };
 }
 const unitText = (u) => u ? `${u.label} ${Math.round(u.value).toLocaleString("ko-KR")}원` : "";
 
 /* ---------- 목록 ---------- */
 function render() {
-  const q = $("q").value.trim(), ws = words().map(norm);
-  const shown = groups.filter((d) => (cat === "전체" || d.category === cat) && ws.every((w) => hit(norm(d.name + d.shop), w)));
-  if (sortMode === "popular") shown.sort((a, b) => (b.likes ?? 0) * 2 + (b.comments ?? 0) - ((a.likes ?? 0) * 2 + (a.comments ?? 0)));
-  else shown.sort((a, b) => b.postedAt.localeCompare(a.postedAt));
-  $("box").classList.toggle("has-text", $("q").value.length > 0);
-  $("notice").textContent = q ? `'${q}' 검색 결과 ${shown.length}건 · 최근 7일` : `최근 7일 딜 ${shown.length}건 · 눌러서 30일 가격 비교`;
-  $("list").innerHTML = shown.length ? shown.slice(0, 300).map((d) => `
-    <div class="deal${d.ended ? " ended" : ""}" data-id="${esc(d.id)}" role="button" tabindex="0">
-      <div class="meta"><span class="shop">${esc(d.shop)}</span><span>${ago(d.postedAt)}</span>${d.ended ? '<span class="end">종료</span>' : ""}<span class="src">${[d, ...(d.also || [])].map((x) => SRC[x.source] || x.source).join(" · ")}</span></div>
-      <p class="title">${mark(d.name)}</p>
-      <div class="bottom"><span class="price">${esc(d.price || "가격 확인")}</span><span class="ship">${esc(d.ship)}${unitPrice(d) ? `<b class="unit">${unitText(unitPrice(d))}</b>` : ""}</span>
-        <span class="stats"><span>💬 ${d.comments ?? 0}</span><span>👍 ${d.likes ?? 0}</span></span></div>
-      ${tagsOf(d).length ? `<div class="tags">${tagsOf(d).map((t) => `<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join("")}</div>` : ""}
-    </div>`).join("")
-    : `<div class="empty">${q ? `'${esc(q)}' 관련 딜이 최근 7일엔 없어요.<br>다른 검색어로 찾아보시거나 쿠팡에서 바로 찾아보세요.<br><a class="go coupang" style="display:inline-block;margin:16px auto 0;padding:10px 20px" href="https://www.coupang.com/np/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">🛒 쿠팡에서 '${esc(q)}' 찾아보기</a>` : "이 분류에는 아직 딜이 없어요."}</div>`;
+const q = $("q").value.trim(), ws = words().map(norm);
+const shown = groups.filter((d) => (cat === "전체" || d.category === cat) && ws.every((w) => hit(norm(d.name + d.shop), w)));
+if (sortMode === "popular") shown.sort((a, b) => (b.likes ?? 0) * 2 + (b.comments ?? 0) - ((a.likes ?? 0) * 2 + (a.comments ?? 0)));
+else shown.sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+$("box").classList.toggle("has-text", $("q").value.length > 0);
+$("notice").textContent = q ? `'${q}' 검색 결과 ${shown.length}건 · 최근 7일` : `최근 7일 딜 ${shown.length}건 · 눌러서 30일 가격 비교`;
+$("list").innerHTML = shown.length ? shown.slice(0, 300).map((d) => `
+<div class="deal${d.ended ? " ended" : ""}" data-id="${esc(d.id)}" role="button" tabindex="0">
+<div class="meta"><span class="shop">${esc(d.shop)}</span><span>${ago(d.postedAt)}</span>${d.ended ? '<span class="end">종료</span>' : ""}<span class="src">${[d, ...(d.also || [])].map((x) => SRC[x.source] || x.source).join(" · ")}</span></div>
+<p class="title">${mark(d.name)}</p>
+<div class="bottom"><span class="price">${esc(d.price || "가격 확인")}</span><span class="ship">${esc(d.ship)}${unitPrice(d) ? `<b class="unit">${unitText(unitPrice(d))}</b>` : ""}</span>
+<span class="stats"><span>💬 ${d.comments ?? 0}</span><span>👍 ${d.likes ?? 0}</span></span></div>
+${tagsOf(d).length ? `<div class="tags">${tagsOf(d).map((t) => `<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join("")}</div>` : ""}
+</div>`).join("")
+: `<div class="empty">${q ? `'${esc(q)}' 관련 딜이 최근 7일엔 없어요.<br>다른 검색어로 찾아보시거나 쿠팡에서 바로 찾아보세요.<br><a class="go coupang" style="display:inline-block;margin:16px auto 0;padding:10px 20px" href="https://www.coupang.com/np/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">🛒 쿠팡에서 '${esc(q)}' 찾아보기</a>` : "이 분류에는 아직 딜이 없어요."}</div>`;
 }
 function chips() { $("chips").innerHTML = CATS.map((c) => `<button class="chip${c === cat ? " on" : ""}" data-c="${c}">${c}</button>`).join(""); }
 $("chips").onclick = (e) => { const c = e.target.dataset.c; if (c) { cat = c; chips(); render(); } };
 function sortRow() { $("sortrow").querySelectorAll(".sort").forEach((b) => b.classList.toggle("on", b.dataset.s === sortMode)); }
 $("sortrow").onclick = (e) => {
-  const b = e.target.closest(".sort"); if (!b) return;
-  sortMode = b.dataset.s;
-  try { localStorage.setItem("sortMode", sortMode); } catch {}
-  sortRow(); render();
+const b = e.target.closest(".sort"); if (!b) return;
+sortMode = b.dataset.s;
+try { localStorage.setItem("sortMode", sortMode); } catch {}
+sortRow(); render();
 };
 $("q").oninput = render;
 $("clear").onclick = () => { $("q").value = ""; $("q").focus(); render(); };
 $("list").onclick = (e) => {
-  const t = e.target.closest(".tag");
-  if (t) { searchTag(t.dataset.tag); return; }
-  const b = e.target.closest(".deal"); if (b) openDeal(b.dataset.id);
+const t = e.target.closest(".tag");
+if (t) { searchTag(t.dataset.tag); return; }
+const b = e.target.closest(".deal"); if (b) openDeal(b.dataset.id);
 };
 $("list").onkeydown = (e) => { if (e.key === "Enter" && e.target.classList.contains("deal")) openDeal(e.target.dataset.id); };
 function searchTag(t) {
-  $("q").value = t; cat = "전체"; chips(); render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+$("q").value = t; cat = "전체"; chips(); render();
+window.scrollTo({ top: 0, behavior: "smooth" });
 }
 // 상품명에서 핵심 단어 2~3개를 태그로 뽑아요
 const tagCache = new Map();
 function tagsOf(d) {
-  if (!tagCache.has(d.id)) tagCache.set(d.id, [...new Set(keywords(d.name).filter((w) => !/^[a-z]{1,2}$/i.test(w) && !/(의|및|용|외)$/.test(w) && w !== d.shop))].slice(0, 3));
-  return tagCache.get(d.id);
+if (!tagCache.has(d.id)) tagCache.set(d.id, [...new Set(keywords(d.name).filter((w) => !/^[a-z]{1,2}$/i.test(w) && !/(의|및|용|외)$/.test(w) && w !== d.shop))].slice(0, 3));
+return tagCache.get(d.id);
 }
 // 여러 사이트에 같은 딜이 올라오면 하나로 묶어요 (가격이 같고 상품명이 비슷하면 같은 딜)
 let groups = [];
 function groupDeals(list) {
-  const out = [];
-  const words = (d) => new Set(keywords(d.name).map(norm).concat((d.name.match(/[a-z0-9]{3,}/gi) || []).map(norm)));
-  for (const d of list) {
-    const w = words(d);
-    const g = d.priceValue && out.find((x) => x.source !== d.source && !(x.also || []).some((y) => y.source === d.source)
-      && x.priceValue === d.priceValue && Math.abs(new Date(x.postedAt) - new Date(d.postedAt)) < 2 * 864e5
-      && (() => { const xw = x._w; let same = 0; w.forEach((k) => xw.has(k) && same++); return same / Math.max(1, Math.min(w.size, xw.size)) >= 0.6; })());
-    if (g) (g.also = g.also || []).push(d);
-    else out.push({ ...d, _w: w });
-  }
-  return out;
+const out = [];
+const words = (d) => new Set(keywords(d.name).map(norm).concat((d.name.match(/[a-z0-9]{3,}/gi) || []).map(norm)));
+for (const d of list) {
+const w = words(d);
+const g = d.priceValue && out.find((x) => x.source !== d.source && !(x.also || []).some((y) => y.source === d.source)
+&& x.priceValue === d.priceValue && Math.abs(new Date(x.postedAt) - new Date(d.postedAt)) < 2 * 864e5
+&& (() => { const xw = x._w; let same = 0; w.forEach((k) => xw.has(k) && same++); return same / Math.max(1, Math.min(w.size, xw.size)) >= 0.6; })());
+if (g) (g.also = g.also || []).push(d);
+else out.push({ ...d, _w: w });
+}
+return out;
 }
 
 /* ---------- 30일 보관함 ---------- */
 let archivePromise = null;
 function loadArchive() {
-  if (archivePromise) return archivePromise;
-  archivePromise = (async () => {
-    const idx = await fetch("archive/index.json", { cache: "no-store" }).then((r) => r.json());
-    const now = new Date(), prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-    const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    const want = [key(now), key(prev)].filter((m) => idx.months.includes(m));
-    const parts = await Promise.all(want.map((m) => fetch(`archive/${m}.json`).then((r) => r.json())));
-    const cutoff = Date.now() - 30 * 864e5;
-    return parts.flatMap((p) => p.deals).map(fix).filter((d) => new Date(d.postedAt) >= cutoff);
-  })().catch((e) => { archivePromise = null; throw e; });
-  return archivePromise;
+if (archivePromise) return archivePromise;
+archivePromise = (async () => {
+const idx = await fetch("archive/index.json", { cache: "no-store" }).then((r) => r.json());
+const now = new Date(), prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+const want = [key(now), key(prev)].filter((m) => idx.months.includes(m));
+const parts = await Promise.all(want.map((m) => fetch(`archive/${m}.json`).then((r) => r.json())));
+const cutoff = Date.now() - 30 * 864e5;
+return parts.flatMap((p) => p.deals).map(fix).filter((d) => new Date(d.postedAt) >= cutoff);
+})().catch((e) => { archivePromise = null; throw e; });
+return archivePromise;
 }
 
 function keywords(name) {
-  const clean = name.replace(/\[[^\]]*\]|\([^)]*\)/g, " ").replace(/[^\p{L}\p{N}\s]/gu, " ");
-  return clean.split(/\s+/).filter((w) => w.length >= 2 && !/\d/.test(w) && !STOP.has(w));
+const clean = name.replace(/\[[^\]]*\]|\([^)]*\)/g, " ").replace(/[^\p{L}\p{N}\s]/gu, " ");
+return clean.split(/\s+/).filter((w) => w.length >= 2 && !/\d/.test(w) && !STOP.has(w));
 }
 // 쿠팡파트너스 승인 전까지는 상품별 딥링크 대신 범용 파트너스 링크를 써요 (15만원 채우는 중)
 // TODO: 쿠팡 Open API 승인되면 상품별 딥링크로 교체
 const COUPANG_PARTNERS_URL = "https://link.coupang.com/a/i7oeQLnja0";
 function coupangUrl(d) {
-  return COUPANG_PARTNERS_URL;
+return COUPANG_PARTNERS_URL;
 }
 // 상품명으로 정확한 검색 결과를 보여주는 링크예요 (추적은 안 되지만 정확해요)
 function coupangSearchUrl(d) {
-  const term = keywords(d.name).slice(0, 3).join(" ") || d.name;
-  return `https://www.coupang.com/np/search?q=${encodeURIComponent(term)}`;
+const term = keywords(d.name).slice(0, 3).join(" ") || d.name;
+return `https://www.coupang.com/np/search?q=${encodeURIComponent(term)}`;
 }
 function findSimilar(all, term) {
-  const ws = term.split(/\s+/).filter(Boolean).map(norm);
-  if (!ws.length) return [];
-  return all.filter((d) => ws.every((w) => hit(norm(d.name), w)));
+const ws = term.split(/\s+/).filter(Boolean).map(norm);
+if (!ws.length) return [];
+return all.filter((d) => ws.every((w) => hit(norm(d.name), w)));
 }
 function autoTerm(all, d) {
-  const ks = keywords(d.name);
-  for (let n = Math.min(3, ks.length); n >= 1; n--) {
-    const t = ks.slice(0, n).join(" ");
-    if (findSimilar(all, t).length >= 3 || n === 1) return t;
-  }
-  return "";
+const ks = keywords(d.name);
+for (let n = Math.min(3, ks.length); n >= 1; n--) {
+const t = ks.slice(0, n).join(" ");
+if (findSimilar(all, t).length >= 3 || n === 1) return t;
+}
+return "";
 }
 
 /* ---------- 상세 시트 ---------- */
 let current = null;
 function openDeal(id) {
-  current = groups.find((d) => d.id === id || (d.also || []).some((x) => x.id === id)) || deals.find((d) => d.id === id);
-  if (!current) return;
-  const d = current;
-  $("sheetBody").innerHTML = `
-    <div class="meta"><span class="shop">${esc(d.shop)}</span><span>${ago(d.postedAt)}</span>${d.ended ? '<span class="end">종료</span>' : ""}</div>
-    <p class="d-name">${esc(d.name)}</p>
-    <div class="d-price">${esc(d.price || "가격 확인 필요")}</div>
-    <div class="d-sub">${esc(d.ship || "")}${d.ship ? " · " : ""}💬 ${d.comments ?? 0} · 👍 ${d.likes ?? 0}</div>
-    ${unitPrice(d) ? `<div class="d-unit">${unitText(unitPrice(d))}</div>` : ""}
-    ${tagsOf(d).length ? `<div class="d-tags">${tagsOf(d).map((t) => `<span class="d-tag"><span data-search="${esc(t)}">#${esc(t)}</span><button data-bell="${esc(t)}" aria-label="${esc(t)} 알림 받기">🔔</button></span>`).join("")}</div>` : ""}
-    <a class="go" href="${esc(urlOf(d))}" target="_blank" rel="noopener">${SRC[d.source] || "원문"} 원문 보기 →</a>
-    <a class="go coupang" href="${esc(coupangUrl(d))}" target="_blank" rel="noopener">🛒 쿠팡 특가 더 보러가기</a>
-    <p class="hint" style="text-align:center">이 링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    <p class="hint" style="text-align:center"><a href="${esc(coupangSearchUrl(d))}" target="_blank" rel="noopener" style="color:#4c00bd;font-weight:600">🔍 쿠팡에서 이 상품 직접 검색해보기</a></p>
-    ${(d.also || []).length ? `<p class="also">같은 딜:${d.also.map((x) => `<a href="${esc(urlOf(x))}" target="_blank" rel="noopener">${SRC[x.source]} 원문</a>`).join("")}</p>` : ""}
-    <button class="alert-btn" id="alertThis">🔔 이 상품 새 딜 알림 받기</button>
-    <div class="sec">
-      <h2>최근 30일 비슷한 딜</h2>
-      <form class="term" id="termForm"><input id="term" placeholder="비교할 상품 이름" enterkeyhint="search"><button>비교</button></form>
-      <div id="compare"><div class="loading">지난 딜을 불러오는 중…</div></div>
-    </div>`;
-  $("termForm").onsubmit = (e) => { e.preventDefault(); compare($("term").value.trim()); $("term").blur(); };
-  $("alertThis").onclick = () => openAlert([$("term").value.trim() || keywords(d.name).slice(0, 2).join(" ")].filter(Boolean));
-  $("sheetBody").querySelectorAll("[data-bell]").forEach((b) => b.onclick = () => openAlert([b.dataset.bell]));
-  $("sheetBody").querySelectorAll("[data-search]").forEach((b) => b.onclick = () => { closeSheet(); searchTag(b.dataset.search); });
-  $("sheet").classList.add("on"); $("dim").classList.add("on"); document.body.classList.add("lock");
-  $("sheet").scrollTop = 0;
-  if (!history.state?.sheet) history.pushState({ sheet: 1 }, "");
-  loadArchive().then((all) => {
-    if (current !== d) return;
-    const t = autoTerm(all, d);
-    $("term").value = t;
-    compare(t);
-  }).catch(() => { $("compare").innerHTML = '<div class="loading">지난 딜을 불러오지 못했어요.</div>'; });
+current = groups.find((d) => d.id === id || (d.also || []).some((x) => x.id === id)) || deals.find((d) => d.id === id);
+if (!current) return;
+const d = current;
+try { fetch(`${ALERT_API}/click`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: d.id, name: d.name, shop: d.shop }) }).catch(() => {}); } catch {}
+$("sheetBody").innerHTML = `
+<div class="meta"><span class="shop">${esc(d.shop)}</span><span>${ago(d.postedAt)}</span>${d.ended ? '<span class="end">종료</span>' : ""}</div>
+<p class="d-name">${esc(d.name)}</p>
+<div class="d-price">${esc(d.price || "가격 확인 필요")}</div>
+<div class="d-sub">${esc(d.ship || "")}${d.ship ? " · " : ""}💬 ${d.comments ?? 0} · 👍 ${d.likes ?? 0}</div>
+${unitPrice(d) ? `<div class="d-unit">${unitText(unitPrice(d))}</div>` : ""}
+${tagsOf(d).length ? `<div class="d-tags">${tagsOf(d).map((t) => `<span class="d-tag"><span data-search="${esc(t)}">#${esc(t)}</span><button data-bell="${esc(t)}" aria-label="${esc(t)} 알림 받기">🔔</button></span>`).join("")}</div>` : ""}
+<a class="go" href="${esc(urlOf(d))}" target="_blank" rel="noopener">${SRC[d.source] || "원문"} 원문 보기 →</a>
+<a class="go coupang" href="${esc(coupangUrl(d))}" target="_blank" rel="noopener">🛒 쿠팡 특가 더 보러가기</a>
+<p class="hint" style="text-align:center">이 링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p class="hint" style="text-align:center"><a href="${esc(coupangSearchUrl(d))}" target="_blank" rel="noopener" style="color:#4c00bd;font-weight:600">🔍 쿠팡에서 이 상품 직접 검색해보기</a></p>
+${(d.also || []).length ? `<p class="also">같은 딜:${d.also.map((x) => `<a href="${esc(urlOf(x))}" target="_blank" rel="noopener">${SRC[x.source]} 원문</a>`).join("")}</p>` : ""}
+<button class="alert-btn" id="alertThis">🔔 이 상품 새 딜 알림 받기</button>
+<div class="sec">
+<h2>최근 30일 비슷한 딜</h2>
+<form class="term" id="termForm"><input id="term" placeholder="비교할 상품 이름" enterkeyhint="search"><button>비교</button></form>
+<div id="compare"><div class="loading">지난 딜을 불러오는 중…</div></div>
+</div>`;
+$("termForm").onsubmit = (e) => { e.preventDefault(); compare($("term").value.trim()); $("term").blur(); };
+$("alertThis").onclick = () => openAlert([$("term").value.trim() || keywords(d.name).slice(0, 2).join(" ")].filter(Boolean));
+$("sheetBody").querySelectorAll("[data-bell]").forEach((b) => b.onclick = () => openAlert([b.dataset.bell]));
+$("sheetBody").querySelectorAll("[data-search]").forEach((b) => b.onclick = () => { closeSheet(); searchTag(b.dataset.search); });
+$("sheet").classList.add("on"); $("dim").classList.add("on"); document.body.classList.add("lock");
+$("sheet").scrollTop = 0;
+if (!history.state?.sheet) history.pushState({ sheet: 1 }, "");
+loadArchive().then((all) => {
+if (current !== d) return;
+const t = autoTerm(all, d);
+$("term").value = t;
+compare(t);
+}).catch(() => { $("compare").innerHTML = '<div class="loading">지난 딜을 불러오지 못했어요.</div>'; });
 }
 function closeSheet(fromPop) {
-  $("sheet").classList.remove("on"); $("dim").classList.remove("on"); document.body.classList.remove("lock");
-  current = null;
-  if (!fromPop && history.state?.sheet) history.back();
+$("sheet").classList.remove("on"); $("dim").classList.remove("on"); document.body.classList.remove("lock");
+current = null;
+if (!fromPop && history.state?.sheet) history.back();
 }
 $("close").onclick = () => closeSheet();
 $("dim").onclick = () => closeSheet();
 addEventListener("popstate", () => { if ($("sheet").classList.contains("on")) closeSheet(true); });
 
 async function compare(term) {
-  const d = current; if (!d) return;
-  const all = await loadArchive();
-  const box = $("compare");
-  if (!term) { box.innerHTML = '<p class="hint">비교할 상품 이름을 입력해 주세요.</p>'; return; }
-  const list = findSimilar(all, term).sort((a, b) => b.postedAt.localeCompare(a.postedAt));
-  if (!list.some((x) => x.id === d.id)) list.unshift(d);
-  // 단가를 알 수 있으면 단가로, 아니면 총액으로 비교해요
-  const mine = unitPrice(d);
-  const basis = mine ? mine.kind : "total";
-  const valOf = (x) => {
-    if (basis === "total") return x.priceValue || 0;
-    const u = unitPrice(x);
-    return u && u.kind === basis ? u.value : 0;
-  };
-  const unitLabel = mine ? mine.label : "";
-  const fmt = (v) => v ? Math.round(v).toLocaleString("ko-KR") + "원" : "-";
-  const priced = list.filter((x) => valOf(x) > 0).map((x) => ({ ...x, v: valOf(x) }));
-  const others = priced.filter((x) => x.id !== d.id);
-  const vals = priced.map((x) => x.v).sort((a, b) => a - b);
-  const min = vals[0], med = vals.length ? vals[Math.floor((vals.length - 1) / 2)] : 0;
-  const lowIds = new Set(priced.filter((x) => Math.round(x.v) === Math.round(min)).map((x) => x.id));
-  const me = valOf(d);
-  const by = mine ? `${unitLabel} 기준 ` : "";
+const d = current; if (!d) return;
+const all = await loadArchive();
+const box = $("compare");
+if (!term) { box.innerHTML = '<p class="hint">비교할 상품 이름을 입력해 주세요.</p>'; return; }
+const list = findSimilar(all, term).sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+if (!list.some((x) => x.id === d.id)) list.unshift(d);
+// 단가를 알 수 있으면 단가로, 아니면 총액으로 비교해요
+const mine = unitPrice(d);
+const basis = mine ? mine.kind : "total";
+const valOf = (x) => {
+if (basis === "total") return x.priceValue || 0;
+const u = unitPrice(x);
+return u && u.kind === basis ? u.value : 0;
+};
+const unitLabel = mine ? mine.label : "";
+const fmt = (v) => v ? Math.round(v).toLocaleString("ko-KR") + "원" : "-";
+const priced = list.filter((x) => valOf(x) > 0).map((x) => ({ ...x, v: valOf(x) }));
+const others = priced.filter((x) => x.id !== d.id);
+const vals = priced.map((x) => x.v).sort((a, b) => a - b);
+const min = vals[0], med = vals.length ? vals[Math.floor((vals.length - 1) / 2)] : 0;
+const lowIds = new Set(priced.filter((x) => Math.round(x.v) === Math.round(min)).map((x) => x.id));
+const me = valOf(d);
+const by = mine ? `${unitLabel} 기준 ` : "";
 
-  let verdict = "";
-  if (!me) verdict = `<div class="verdict mid">이 딜은 가격을 읽지 못했어요.<small>원문에서 가격을 확인해 주세요.</small></div>`;
-  else if (others.length < 2) verdict = `<div class="verdict mid">최근 30일에 비교할 딜이 ${others.length}건뿐이에요.<small>검색어를 줄이면 더 많이 찾을 수 있어요.</small></div>`;
-  else {
-    const pct = Math.round((1 - me / med) * 100);
-    if (Math.round(me) <= Math.round(min)) verdict = `<div class="verdict good">${by}최근 30일 중 가장 싸요 🎉<small>비슷한 딜 ${others.length}건 중간값 ${fmt(med)}보다 ${Math.abs(pct)}% 저렴</small></div>`;
-    else if (pct >= 5) verdict = `<div class="verdict good">${by}중간값보다 ${pct}% 싸요<small>최근 30일 최저는 ${unitLabel ? unitLabel + " " : ""}${fmt(min)}였어요</small></div>`;
-    else if (pct <= -5) verdict = `<div class="verdict bad">${by}중간값보다 ${-pct}% 비싸요<small>최근 30일 최저는 ${unitLabel ? unitLabel + " " : ""}${fmt(min)}였어요</small></div>`;
-    else verdict = `<div class="verdict mid">${by}최근 30일 평소 가격 수준이에요<small>최저는 ${unitLabel ? unitLabel + " " : ""}${fmt(min)}였어요</small></div>`;
-  }
-  const skipped = list.length - priced.length;
+let verdict = "";
+if (!me) verdict = `<div class="verdict mid">이 딜은 가격을 읽지 못했어요.<small>원문에서 가격을 확인해 주세요.</small></div>`;
+else if (others.length < 2) verdict = `<div class="verdict mid">최근 30일에 비교할 딜이 ${others.length}건뿐이에요.<small>검색어를 줄이면 더 많이 찾을 수 있어요.</small></div>`;
+else {
+const pct = Math.round((1 - me / med) * 100);
+if (Math.round(me) <= Math.round(min)) verdict = `<div class="verdict good">${by}최근 30일 중 가장 싸요 🎉<small>비슷한 딜 ${others.length}건 중간값 ${fmt(med)}보다 ${Math.abs(pct)}% 저렴</small></div>`;
+else if (pct >= 5) verdict = `<div class="verdict good">${by}중간값보다 ${pct}% 싸요<small>최근 30일 최저는 ${unitLabel ? unitLabel + " " : ""}${fmt(min)}였어요</small></div>`;
+else if (pct <= -5) verdict = `<div class="verdict bad">${by}중간값보다 ${-pct}% 비싸요<small>최근 30일 최저는 ${unitLabel ? unitLabel + " " : ""}${fmt(min)}였어요</small></div>`;
+else verdict = `<div class="verdict mid">${by}최근 30일 평소 가격 수준이에요<small>최저는 ${unitLabel ? unitLabel + " " : ""}${fmt(min)}였어요</small></div>`;
+}
+const skipped = list.length - priced.length;
 
-  box.innerHTML = verdict + (priced.length ? `
-    <div class="nums"><div><b>${list.length}건</b><span>비슷한 딜</span></div><div><b>${fmt(min)}</b><span>${unitLabel || "30일"} 최저</span></div><div><b>${fmt(med)}</b><span>${unitLabel ? unitLabel + " " : ""}중간값</span></div></div>
-    ${chart(priced, d, fmt)}` : "") + `
-    <p class="hint">제목에 '${esc(term)}'가 모두 들어간 딜이에요.${mine ? ` 용량·개수가 달라도 ${unitLabel} 가격으로 맞춰 비교했어요.${skipped ? ` 용량을 읽지 못한 ${skipped}건은 비교에서 뺐어요.` : ""}` : " 용량·수량이 다를 수 있으니 제목을 꼭 확인하세요."}</p>
-    <ul class="past">${list.slice(0, 60).map((x) => { const v = valOf(x); return `
-      <li class="${x.id === d.id ? "me" : ""}${lowIds.has(x.id) ? " low" : ""}"><a href="${esc(urlOf(x))}" target="_blank" rel="noopener">
-        <span class="pn">${esc(x.name)}<small>${md(x.postedAt)} · ${SRC[x.source] || ""} · ${esc(x.shop)}${x.ended ? " · 종료" : ""}${x.id === d.id ? " · 지금 보는 딜" : ""}${mine && x.priceValue ? " · 총 " + won(x.priceValue) : ""}</small></span>
-        <span class="pp">${v ? fmt(v) : esc(x.price || "-")}</span></a></li>`; }).join("")}</ul>`;
+box.innerHTML = verdict + (priced.length ? `
+<div class="nums"><div><b>${list.length}건</b><span>비슷한 딜</span></div><div><b>${fmt(min)}</b><span>${unitLabel || "30일"} 최저</span></div><div><b>${fmt(med)}</b><span>${unitLabel ? unitLabel + " " : ""}중간값</span></div></div>
+${chart(priced, d, fmt)}` : "") + `
+<p class="hint">제목에 '${esc(term)}'가 모두 들어간 딜이에요.${mine ? ` 용량·개수가 달라도 ${unitLabel} 가격으로 맞춰 비교했어요.${skipped ? ` 용량을 읽지 못한 ${skipped}건은 비교에서 뺐어요.` : ""}` : " 용량·수량이 다를 수 있으니 제목을 꼭 확인하세요."}</p>
+<ul class="past">${list.slice(0, 60).map((x) => { const v = valOf(x); return `
+<li class="${x.id === d.id ? "me" : ""}${lowIds.has(x.id) ? " low" : ""}"><a href="${esc(urlOf(x))}" target="_blank" rel="noopener">
+<span class="pn">${esc(x.name)}<small>${md(x.postedAt)} · ${SRC[x.source] || ""} · ${esc(x.shop)}${x.ended ? " · 종료" : ""}${x.id === d.id ? " · 지금 보는 딜" : ""}${mine && x.priceValue ? " · 총 " + won(x.priceValue) : ""}</small></span>
+<span class="pp">${v ? fmt(v) : esc(x.price || "-")}</span></a></li>`; }).join("")}</ul>`;
 }
 
 function chart(items, me, fmt) {
-  const W = 320, H = 130, P = { l: 6, r: 6, t: 10, b: 20 };
-  const now = Date.now(), from = now - 30 * 864e5;
-  const vs = items.map((x) => x.v), lo = Math.min(...vs), hi = Math.max(...vs);
-  const pad = (hi - lo) * 0.12 || hi * 0.1 || 1, y0 = lo - pad, y1 = hi + pad;
-  const X = (t) => P.l + ((t - from) / (now - from)) * (W - P.l - P.r);
-  const Y = (v) => P.t + (1 - (v - y0) / (y1 - y0)) * (H - P.t - P.b);
-  const dots = items.map((x) => {
-    const isMe = x.id === me.id;
-    return `<circle cx="${X(+new Date(x.postedAt)).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="${isMe ? 6 : 4}" fill="${isMe ? "#ff5a36" : "#9aa3b2"}" ${isMe ? 'stroke="#fff" stroke-width="2"' : 'fill-opacity=".7"'}/>`;
-  });
-  const mi = items.findIndex((x) => x.id === me.id);
-  const meDot = mi >= 0 ? dots.splice(mi, 1) : [];
-  const ticks = [30, 20, 10, 0].map((n) => { const t = now - n * 864e5; return `<text x="${X(t).toFixed(1)}" y="${H - 5}" font-size="10" fill="#8a8a8e" text-anchor="${n === 30 ? "start" : n === 0 ? "end" : "middle"}">${n ? n + "일 전" : "오늘"}</text>`; });
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 30일 가격 분포">
-    <line x1="${P.l}" x2="${W - P.r}" y1="${Y(lo).toFixed(1)}" y2="${Y(lo).toFixed(1)}" stroke="#12a150" stroke-dasharray="3 3" stroke-width="1"/>
-    <text x="${P.l}" y="${(Y(lo) - 4).toFixed(1)}" font-size="10" fill="#12a150" text-anchor="start">최저 ${fmt(lo)}</text>
-    ${dots.join("")}${meDot.join("")}${ticks.join("")}</svg>`;
+const W = 320, H = 130, P = { l: 6, r: 6, t: 10, b: 20 };
+const now = Date.now(), from = now - 30 * 864e5;
+const vs = items.map((x) => x.v), lo = Math.min(...vs), hi = Math.max(...vs);
+const pad = (hi - lo) * 0.12 || hi * 0.1 || 1, y0 = lo - pad, y1 = hi + pad;
+const X = (t) => P.l + ((t - from) / (now - from)) * (W - P.l - P.r);
+const Y = (v) => P.t + (1 - (v - y0) / (y1 - y0)) * (H - P.t - P.b);
+const dots = items.map((x) => {
+const isMe = x.id === me.id;
+return `<circle cx="${X(+new Date(x.postedAt)).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="${isMe ? 6 : 4}" fill="${isMe ? "#ff5a36" : "#9aa3b2"}" ${isMe ? 'stroke="#fff" stroke-width="2"' : 'fill-opacity=".7"'}/>`;
+});
+const mi = items.findIndex((x) => x.id === me.id);
+const meDot = mi >= 0 ? dots.splice(mi, 1) : [];
+const ticks = [30, 20, 10, 0].map((n) => { const t = now - n * 864e5; return `<text x="${X(t).toFixed(1)}" y="${H - 5}" font-size="10" fill="#8a8a8e" text-anchor="${n === 30 ? "start" : n === 0 ? "end" : "middle"}">${n ? n + "일 전" : "오늘"}</text>`; });
+return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 30일 가격 분포">
+<line x1="${P.l}" x2="${W - P.r}" y1="${Y(lo).toFixed(1)}" y2="${Y(lo).toFixed(1)}" stroke="#12a150" stroke-dasharray="3 3" stroke-width="1"/>
+<text x="${P.l}" y="${(Y(lo) - 4).toFixed(1)}" font-size="10" fill="#12a150" text-anchor="start">최저 ${fmt(lo)}</text>
+${dots.join("")}${meDot.join("")}${ticks.join("")}</svg>`;
 }
 
 /* ---------- 🔔 텔레그램 키워드 알림 ---------- */
@@ -489,53 +490,53 @@ const ALERT_API = "https://jupgi-alert.susukong.workers.dev";
 const BOT_URL = "https://t.me/jupgi_alert_bot";
 let alertKws = [];
 function openAlert(preset = []) {
-  alertKws = [];
-  preset.forEach(addKw);
-  current = null;
-  $("sheetBody").innerHTML = `
-    <p class="a-title">🔔 키워드 알림 받기</p>
-    <p class="a-desc">키워드가 들어간 새 핫딜이 뽐뿌·클리앙·루리웹에 올라오면 텔레그램으로 알려드려요. 가입 없이 텔레그램만 있으면 돼요.</p>
-    <form class="kw-row" id="kwForm"><input id="kwInput" placeholder="예: 제로콜라, 삼다수" maxlength="40" enterkeyhint="done"><button>추가</button></form>
-    <div class="kws" id="kws"></div>
-    <button class="tg" id="tgGo">✈️ 텔레그램으로 알림 받기</button>
-    <div class="a-msg" id="aMsg"></div>
-    <p class="a-alt">이미 봇을 쓰고 있다면 <a href="${BOT_URL}" target="_blank" rel="noopener">@jupgi_alert_bot</a>에 키워드를 바로 보내도 돼요.</p>
-    <div class="a-note">· 키워드는 최대 10개, 2글자 이상이에요. '제로콜라'로 등록하면 '코카콜라 제로'처럼 순서가 바뀐 제목도 찾아요.<br>· 알림은 새 딜이 올라온 뒤 보통 15~30분 안에 와요.<br>· 알림을 보내기 위해 텔레그램 대화 ID와 키워드만 저장해요. 봇에서 /stop 을 보내면 바로 지워져요.</div>`;
-  renderKws();
-  $("kwForm").onsubmit = (e) => { e.preventDefault(); $("kwInput").value.split(",").forEach(addKw); $("kwInput").value = ""; renderKws(); };
-  $("kws").onclick = (e) => { const i = e.target.dataset.i; if (i != null) { alertKws.splice(+i, 1); renderKws(); } };
-  $("tgGo").onclick = connectTelegram;
-  $("sheet").classList.add("on"); $("dim").classList.add("on"); document.body.classList.add("lock");
-  $("sheet").scrollTop = 0;
-  if (!history.state?.sheet) history.pushState({ sheet: 1 }, "");
+alertKws = [];
+preset.forEach(addKw);
+current = null;
+$("sheetBody").innerHTML = `
+<p class="a-title">🔔 키워드 알림 받기</p>
+<p class="a-desc">키워드가 들어간 새 핫딜이 뽐뿌·클리앙·루리웹에 올라오면 텔레그램으로 알려드려요. 가입 없이 텔레그램만 있으면 돼요.</p>
+<form class="kw-row" id="kwForm"><input id="kwInput" placeholder="예: 제로콜라, 삼다수" maxlength="40" enterkeyhint="done"><button>추가</button></form>
+<div class="kws" id="kws"></div>
+<button class="tg" id="tgGo">✈️ 텔레그램으로 알림 받기</button>
+<div class="a-msg" id="aMsg"></div>
+<p class="a-alt">이미 봇을 쓰고 있다면 <a href="${BOT_URL}" target="_blank" rel="noopener">@jupgi_alert_bot</a>에 키워드를 바로 보내도 돼요.</p>
+<div class="a-note">· 키워드는 최대 10개, 2글자 이상이에요. '제로콜라'로 등록하면 '코카콜라 제로'처럼 순서가 바뀐 제목도 찾아요.<br>· 알림은 새 딜이 올라온 뒤 보통 15~30분 안에 와요.<br>· 알림을 보내기 위해 텔레그램 대화 ID와 키워드만 저장해요. 봇에서 /stop 을 보내면 바로 지워져요.</div>`;
+renderKws();
+$("kwForm").onsubmit = (e) => { e.preventDefault(); $("kwInput").value.split(",").forEach(addKw); $("kwInput").value = ""; renderKws(); };
+$("kws").onclick = (e) => { const i = e.target.dataset.i; if (i != null) { alertKws.splice(+i, 1); renderKws(); } };
+$("tgGo").onclick = connectTelegram;
+$("sheet").classList.add("on"); $("dim").classList.add("on"); document.body.classList.add("lock");
+$("sheet").scrollTop = 0;
+if (!history.state?.sheet) history.pushState({ sheet: 1 }, "");
 }
 function addKw(raw) {
-  const k = String(raw).trim().replace(/\s+/g, " ").slice(0, 20);
-  if (k.length >= 2 && alertKws.length < 10 && !alertKws.some((x) => norm(x) === norm(k))) alertKws.push(k);
+const k = String(raw).trim().replace(/\s+/g, " ").slice(0, 20);
+if (k.length >= 2 && alertKws.length < 10 && !alertKws.some((x) => norm(x) === norm(k))) alertKws.push(k);
 }
 function renderKws() {
-  $("kws").innerHTML = alertKws.map((k, i) => `<span class="kw">${esc(k)}<button type="button" data-i="${i}" aria-label="${esc(k)} 빼기">✕</button></span>`).join("");
-  $("tgGo").disabled = !alertKws.length && !$("kwInput").value.trim();
+$("kws").innerHTML = alertKws.map((k, i) => `<span class="kw">${esc(k)}<button type="button" data-i="${i}" aria-label="${esc(k)} 빼기">✕</button></span>`).join("");
+$("tgGo").disabled = !alertKws.length && !$("kwInput").value.trim();
 }
 async function connectTelegram() {
-  if ($("kwInput").value.trim()) { $("kwInput").value.split(",").forEach(addKw); $("kwInput").value = ""; renderKws(); }
-  if (!alertKws.length) { $("aMsg").className = "a-msg err"; $("aMsg").textContent = "키워드를 하나 이상 입력해 주세요."; return; }
-  const btn = $("tgGo"); btn.disabled = true; btn.textContent = "연결 준비 중…";
-  // 사파리 등에서 팝업이 막히지 않도록 창을 먼저 열어 두고 주소를 나중에 넣어요
-  const win = window.open("", "_blank");
-  try {
-    const r = await fetch(`${ALERT_API}/link`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ keywords: alertKws }) });
-    const data = await r.json();
-    if (!r.ok || !data.url) throw new Error(data.error || "연결 실패");
-    if (win) win.location.href = data.url; else location.href = data.url;
-    $("aMsg").className = "a-msg";
-    $("aMsg").innerHTML = `텔레그램이 열리면 <b>시작(Start)</b>을 눌러 주세요.<br>안 열리면 <a href="${esc(data.url)}" target="_blank" rel="noopener" style="color:#229ed9;font-weight:700">여기를 눌러 주세요</a> · 30분 안에 눌러야 해요.`;
-  } catch (e) {
-    if (win) win.close();
-    $("aMsg").className = "a-msg err";
-    $("aMsg").textContent = "연결하지 못했어요. 잠시 뒤 다시 시도하거나 @jupgi_alert_bot에 키워드를 직접 보내 주세요.";
-  }
-  btn.disabled = false; btn.textContent = "✈️ 텔레그램으로 알림 받기";
+if ($("kwInput").value.trim()) { $("kwInput").value.split(",").forEach(addKw); $("kwInput").value = ""; renderKws(); }
+if (!alertKws.length) { $("aMsg").className = "a-msg err"; $("aMsg").textContent = "키워드를 하나 이상 입력해 주세요."; return; }
+const btn = $("tgGo"); btn.disabled = true; btn.textContent = "연결 준비 중…";
+// 사파리 등에서 팝업이 막히지 않도록 창을 먼저 열어 두고 주소를 나중에 넣어요
+const win = window.open("", "_blank");
+try {
+const r = await fetch(`${ALERT_API}/link`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ keywords: alertKws }) });
+const data = await r.json();
+if (!r.ok || !data.url) throw new Error(data.error || "연결 실패");
+if (win) win.location.href = data.url; else location.href = data.url;
+$("aMsg").className = "a-msg";
+$("aMsg").innerHTML = `텔레그램이 열리면 <b>시작(Start)</b>을 눌러 주세요.<br>안 열리면 <a href="${esc(data.url)}" target="_blank" rel="noopener" style="color:#229ed9;font-weight:700">여기를 눌러 주세요</a> · 30분 안에 눌러야 해요.`;
+} catch (e) {
+if (win) win.close();
+$("aMsg").className = "a-msg err";
+$("aMsg").textContent = "연결하지 못했어요. 잠시 뒤 다시 시도하거나 @jupgi_alert_bot에 키워드를 직접 보내 주세요.";
+}
+btn.disabled = false; btn.textContent = "✈️ 텔레그램으로 알림 받기";
 }
 $("bell").onclick = () => openAlert(words().length ? [$("q").value.trim()] : []);
 $("footAlert").onclick = (e) => { e.preventDefault(); openAlert(); };
@@ -543,100 +544,109 @@ document.addEventListener("input", (e) => { if (e.target.id === "kwInput") rende
 
 /* ---------- 나만 보는 통계 (로고 5번 탭) ---------- */
 (() => {
-  let taps = 0, tapTimer = null;
-  $("brandTitle").addEventListener("click", () => {
-    taps++;
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => { taps = 0; }, 1200);
-    if (taps >= 5) { taps = 0; openAdminStats(); }
-  });
+let taps = 0, tapTimer = null;
+$("brandTitle").addEventListener("click", () => {
+taps++;
+clearTimeout(tapTimer);
+tapTimer = setTimeout(() => { taps = 0; }, 1200);
+if (taps >= 5) { taps = 0; openAdminStats(); }
+});
 })();
 
 function closeAdminPanel() {
-  document.querySelectorAll(".admin-dim, .admin-panel").forEach((e) => e.remove());
+document.querySelectorAll(".admin-dim, .admin-panel").forEach((e) => e.remove());
 }
 
 async function openAdminStats() {
-  let pin = localStorage.getItem("adminPin");
-  if (!pin) {
-    pin = prompt("PIN을 입력하세요");
-    if (!pin) return;
-  }
-  const dim = document.createElement("div");
-  dim.className = "admin-dim";
-  dim.onclick = closeAdminPanel;
-  const panel = document.createElement("div");
-  panel.className = "admin-panel";
-  panel.innerHTML = `<h3>나만 보는 통계 <button class="close" aria-label="닫기">✕</button></h3><div class="body">불러오는 중…</div>`;
-  panel.querySelector(".close").onclick = closeAdminPanel;
-  document.body.append(dim, panel);
+let pin = localStorage.getItem("adminPin");
+if (!pin) {
+pin = prompt("PIN을 입력하세요");
+if (!pin) return;
+}
+const dim = document.createElement("div");
+dim.className = "admin-dim";
+dim.onclick = closeAdminPanel;
+const panel = document.createElement("div");
+panel.className = "admin-panel";
+panel.innerHTML = `<h3>나만 보는 통계 <button class="close" aria-label="닫기">✕</button></h3><div class="body">불러오는 중…</div>`;
+panel.querySelector(".close").onclick = closeAdminPanel;
+document.body.append(dim, panel);
 
-  try {
-    const r = await fetch(`${ALERT_API}/stats?pin=${encodeURIComponent(pin)}`);
-    const data = await r.json();
-    if (!r.ok) {
-      localStorage.removeItem("adminPin");
-      panel.querySelector(".body").innerHTML = `<div class="err">${esc(data.error || "불러오지 못했어요.")}</div>`;
-      return;
-    }
-    localStorage.setItem("adminPin", pin);
-    const v = data.visitors || {};
-    const fmt = (n) => (n == null ? "–" : n.toLocaleString("ko-KR"));
-    const salesAt = data.salesUpdatedAt ? new Date(data.salesUpdatedAt).toLocaleDateString("ko-KR") : "";
-    panel.querySelector(".body").innerHTML = `
-      <div class="row">오늘 방문자 <b>${fmt(v.today?.visitors)}</b> · 조회 ${fmt(v.today?.pageviews)}</div>
-      <div class="row">최근 7일 방문자 <b>${fmt(v.last7d?.visitors)}</b> · 조회 ${fmt(v.last7d?.pageviews)}</div>
-      <div class="row">최근 30일 방문자 <b>${fmt(v.last30d?.visitors)}</b> · 조회 ${fmt(v.last30d?.pageviews)}</div>
-      ${v.error ? `<div class="err">방문자 통계 오류: ${esc(v.error)}</div>` : ""}
-      <div class="row" style="margin-top:10px">쿠팡 누적 판매금액 (수동) <b>${data.sales != null ? data.sales.toLocaleString("ko-KR") + "원" : "미입력"}</b></div>
-      ${salesAt ? `<div class="row" style="font-size:11px">마지막 업데이트 ${salesAt}</div>` : ""}
-      <div class="sales-edit">
-        <input id="salesInput" type="number" inputmode="numeric" placeholder="쿠팡 파트너스에서 확인한 누적 판매금액">
-        <button id="salesSave">저장</button>
-      </div>
-      <div class="err" id="salesErr" style="display:none"></div>`;
-    panel.querySelector("#salesSave").onclick = async () => {
-      const val = Number(panel.querySelector("#salesInput").value);
-      const errEl = panel.querySelector("#salesErr");
-      if (!Number.isFinite(val) || val < 0) { errEl.textContent = "숫자를 입력해 주세요."; errEl.style.display = "block"; return; }
-      const rr = await fetch(`${ALERT_API}/stats`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin, sales: val }) });
-      const rd = await rr.json();
-      if (!rr.ok) { errEl.textContent = rd.error || "저장하지 못했어요."; errEl.style.display = "block"; return; }
-      openAdminStats();
-    };
-  } catch (e) {
-    panel.querySelector(".body").innerHTML = `<div class="err">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>`;
-  }
+try {
+const [r, cr] = await Promise.all([
+fetch(`${ALERT_API}/stats?pin=${encodeURIComponent(pin)}`),
+fetch(`${ALERT_API}/clicks?pin=${encodeURIComponent(pin)}`),
+]);
+const data = await r.json();
+if (!r.ok) {
+localStorage.removeItem("adminPin");
+panel.querySelector(".body").innerHTML = `<div class="err">${esc(data.error || "불러오지 못했어요.")}</div>`;
+return;
+}
+const clicksData = await cr.json().catch(() => ({ items: [] }));
+const clicks = cr.ok ? (clicksData.items || []) : [];
+localStorage.setItem("adminPin", pin);
+const v = data.visitors || {};
+const fmt = (n) => (n == null ? "–" : n.toLocaleString("ko-KR"));
+const salesAt = data.salesUpdatedAt ? new Date(data.salesUpdatedAt).toLocaleDateString("ko-KR") : "";
+panel.querySelector(".body").innerHTML = `
+<div class="row">오늘 방문자 <b>${fmt(v.today?.visitors)}</b> · 조회 ${fmt(v.today?.pageviews)}</div>
+<div class="row">최근 7일 방문자 <b>${fmt(v.last7d?.visitors)}</b> · 조회 ${fmt(v.last7d?.pageviews)}</div>
+<div class="row">최근 30일 방문자 <b>${fmt(v.last30d?.visitors)}</b> · 조회 ${fmt(v.last30d?.pageviews)}</div>
+${v.error ? `<div class="err">방문자 통계 오류: ${esc(v.error)}</div>` : ""}
+<div class="row" style="margin-top:10px">쿠팡 누적 판매금액 (수동) <b>${data.sales != null ? data.sales.toLocaleString("ko-KR") + "원" : "미입력"}</b></div>
+${salesAt ? `<div class="row" style="font-size:11px">마지막 업데이트 ${salesAt}</div>` : ""}
+<div class="sales-edit">
+<input id="salesInput" type="number" inputmode="numeric" placeholder="쿠팡 파트너스에서 확인한 누적 판매금액">
+<button id="salesSave">저장</button>
+</div>
+<div class="err" id="salesErr" style="display:none"></div>
+<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+<div class="row" style="font-weight:600;color:var(--text)">인기 상품 (클릭 기준)</div>
+${clicks.length ? clicks.map((c, i) => `<div class="row"><span>${i + 1}. ${esc(c.name || c.id)}${c.shop ? ` · ${esc(c.shop)}` : ""}</span><b>${c.count}회</b></div>`).join("") : '<div class="row">아직 클릭 기록이 없어요.</div>'}
+</div>`;
+panel.querySelector("#salesSave").onclick = async () => {
+const val = Number(panel.querySelector("#salesInput").value);
+const errEl = panel.querySelector("#salesErr");
+if (!Number.isFinite(val) || val < 0) { errEl.textContent = "숫자를 입력해 주세요."; errEl.style.display = "block"; return; }
+const rr = await fetch(`${ALERT_API}/stats`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin, sales: val }) });
+const rd = await rr.json();
+if (!rr.ok) { errEl.textContent = rd.error || "저장하지 못했어요."; errEl.style.display = "block"; return; }
+openAdminStats();
+};
+} catch (e) {
+panel.querySelector(".body").innerHTML = `<div class="err">불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>`;
+}
 }
 
 /* 텔레그램 알림의 '30일 가격 비교' 버튼 → #deal-번호 로 들어오면 그 딜을 바로 열어요 */
 async function openFromHash() {
-  const m = /^#deal-(.+)$/.exec(location.hash);
-  if (!m) return;
-  let id = decodeURIComponent(m[1]);
-  if (/^\d+$/.test(id)) id = `ppomppu:${id}`;
-  history.replaceState(null, "", location.pathname + location.search);
-  if (!deals.some((d) => d.id === id)) {
-    try { const old = (await loadArchive()).find((d) => d.id === id); if (old) { deals.push(old); groups.push(old); } } catch {}
-  }
-  openDeal(id);
+const m = /^#deal-(.+)$/.exec(location.hash);
+if (!m) return;
+let id = decodeURIComponent(m[1]);
+if (/^\d+$/.test(id)) id = `ppomppu:${id}`;
+history.replaceState(null, "", location.pathname + location.search);
+if (!deals.some((d) => d.id === id)) {
+try { const old = (await loadArchive()).find((d) => d.id === id); if (old) { deals.push(old); groups.push(old); } } catch {}
+}
+openDeal(id);
 }
 
 /* ---------- 시작 ---------- */
 (async () => {
-  try {
-    const r = await fetch("deals.json", { cache: "no-store" });
-    if (!r.ok) throw 0;
-    const data = await r.json();
-    deals = data.deals.map((d) => fix({ ...d, name: d.name || d.title || "" }));
-    groups = groupDeals(deals);
-    $("updated").textContent = "업데이트 " + new Date(data.updatedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
-  } catch {
-    $("list").innerHTML = '<div class="empty">딜 목록을 불러오지 못했어요.<br>잠시 뒤 새로고침해 주세요.</div>';
-    return;
-  }
-  chips(); sortRow(); render();
-  openFromHash();
+try {
+const r = await fetch("deals.json", { cache: "no-store" });
+if (!r.ok) throw 0;
+const data = await r.json();
+deals = data.deals.map((d) => fix({ ...d, name: d.name || d.title || "" }));
+groups = groupDeals(deals);
+$("updated").textContent = "업데이트 " + new Date(data.updatedAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+} catch {
+$("list").innerHTML = '<div class="empty">딜 목록을 불러오지 못했어요.<br>잠시 뒤 새로고침해 주세요.</div>';
+return;
+}
+chips(); sortRow(); render();
+openFromHash();
 })();
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "525f599e8faf4b93abb5361d0fa8dc72"}'></script>
