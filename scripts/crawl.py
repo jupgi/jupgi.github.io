@@ -362,7 +362,48 @@ def save_recent():
         "sources": sorted({d["source"] for d in deals}),
         "deals": deals,
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    update_snapshot(deals)
     return len(deals)
+
+
+# ---------- 검색엔진용 정적 스냅샷 ----------
+INDEX_HTML = ROOT / "index.html"
+SNAPSHOT_START = "<!-- SEO_SNAPSHOT_START -->"
+SNAPSHOT_END = "<!-- SEO_SNAPSHOT_END -->"
+SNAPSHOT_MAX = 80
+DEAL_URL = {
+    "ppomppu": lambda no: f"https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no={no}",
+    "clien": lambda no: f"https://www.clien.net/service/board/jirum/{no}",
+    "ruliweb": lambda no: f"https://bbs.ruliweb.com/market/board/1020/read/{no}",
+}
+
+
+def esc_html(s) -> str:
+    return (str(s or "")
+            .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def update_snapshot(deals):
+    """자바스크립트를 실행하지 않는 검색엔진(특히 네이버)도 딜 내용을 읽을 수 있도록,
+    index.html의 <noscript> 안에 최근 딜 목록을 정적 HTML로 심어요.
+    화면에 보이는 검색·필터·상세보기 같은 기능은 그대로 자바스크립트가 맡고,
+    이 스냅샷은 크롤러가 raw HTML을 읽을 때만 의미가 있어요."""
+    if not INDEX_HTML.exists():
+        return
+    html = INDEX_HTML.read_text(encoding="utf-8")
+    if SNAPSHOT_START not in html or SNAPSHOT_END not in html:
+        return  # 자리 표시 주석이 없으면 (아직 준비 전이면) 건드리지 않아요
+    items = []
+    for d in deals[:SNAPSHOT_MAX]:
+        url = DEAL_URL.get(d.get("source"), DEAL_URL["ppomppu"])(d.get("no"))
+        label = f'{d.get("name", "")} · {d.get("price") or "가격 확인"} · {d.get("shop", "")}'
+        items.append(f'<li><a href="{esc_html(url)}">{esc_html(label)}</a></li>')
+    block = (SNAPSHOT_START + "\n<h2>최근 핫딜</h2>\n<ul>\n"
+             + "\n".join(items) + "\n</ul>\n" + SNAPSHOT_END)
+    pattern = re.compile(re.escape(SNAPSHOT_START) + r".*?" + re.escape(SNAPSHOT_END), re.S)
+    new_html, n = pattern.subn(lambda m: block, html, count=1)
+    if n and new_html != html:
+        INDEX_HTML.write_text(new_html, encoding="utf-8")
 
 
 # ---------- 실행 ----------
