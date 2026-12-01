@@ -275,7 +275,7 @@ function render() {
         <span class="stats"><span>💬 ${d.comments ?? 0}</span><span>👍 ${d.likes ?? 0}</span></span></div>
       ${tagsOf(d).length ? `<div class="tags">${tagsOf(d).map((t) => `<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join("")}</div>` : ""}
     </div>`).join("")
-    : `<div class="empty">${q ? `'${esc(q)}' 관련 딜이 최근 7일엔 없어요.<br>다른 검색어로 찾아보세요.` : "이 분류에는 아직 딜이 없어요."}</div>`;
+    : `<div class="empty">${q ? `'${esc(q)}' 관련 딜이 최근 7일엔 없어요.<br>다른 검색어로 찾아보시거나 쿠팡에서 바로 찾아보세요.<br><a class="go coupang" style="display:inline-block;margin:16px auto 0;padding:10px 20px" href="https://www.coupang.com/np/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">🛒 쿠팡에서 '${esc(q)}' 찾아보기</a>` : "이 분류에는 아직 딜이 없어요."}</div>`;
 }
 function chips() { $("chips").innerHTML = CATS.map((c) => `<button class="chip${c === cat ? " on" : ""}" data-c="${c}">${c}</button>`).join(""); }
 $("chips").onclick = (e) => { const c = e.target.dataset.c; if (c) { cat = c; chips(); render(); } };
