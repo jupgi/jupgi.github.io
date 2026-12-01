@@ -340,10 +340,11 @@ function keywords(name) {
   const clean = name.replace(/\[[^\]]*\]|\([^)]*\)/g, " ").replace(/[^\p{L}\p{N}\s]/gu, " ");
   return clean.split(/\s+/).filter((w) => w.length >= 2 && !/\d/.test(w) && !STOP.has(w));
 }
-// TODO: 쿠팡 Open API 승인되면 이 함수를 실시간 가격 비교로 교체
+// 쿠팡파트너스 승인 전까지는 상품별 딥링크 대신 범용 파트너스 링크를 써요 (15만원 채우는 중)
+// TODO: 쿠팡 Open API 승인되면 상품별 딥링크로 교체
+const COUPANG_PARTNERS_URL = "https://link.coupang.com/a/i7oeQLnja0";
 function coupangUrl(d) {
-  const term = keywords(d.name).slice(0, 3).join(" ") || d.name;
-  return `https://www.coupang.com/np/search?q=${encodeURIComponent(term)}`;
+  return COUPANG_PARTNERS_URL;
 }
 function findSimilar(all, term) {
   const ws = term.split(/\s+/).filter(Boolean).map(norm);
@@ -373,7 +374,8 @@ function openDeal(id) {
     ${unitPrice(d) ? `<div class="d-unit">${unitText(unitPrice(d))}</div>` : ""}
     ${tagsOf(d).length ? `<div class="d-tags">${tagsOf(d).map((t) => `<span class="d-tag"><span data-search="${esc(t)}">#${esc(t)}</span><button data-bell="${esc(t)}" aria-label="${esc(t)} 알림 받기">🔔</button></span>`).join("")}</div>` : ""}
     <a class="go" href="${esc(urlOf(d))}" target="_blank" rel="noopener">${SRC[d.source] || "원문"} 원문 보기 →</a>
-    <a class="go coupang" href="${esc(coupangUrl(d))}" target="_blank" rel="noopener">🛒 쿠팡에서 가격 찾아보기</a>
+    <a class="go coupang" href="${esc(coupangUrl(d))}" target="_blank" rel="noopener">🛒 쿠팡 특가 더 보러가기</a>
+    <p class="hint" style="text-align:center">이 링크는 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
     ${(d.also || []).length ? `<p class="also">같은 딜:${d.also.map((x) => `<a href="${esc(urlOf(x))}" target="_blank" rel="noopener">${SRC[x.source]} 원문</a>`).join("")}</p>` : ""}
     <button class="alert-btn" id="alertThis">🔔 이 상품 새 딜 알림 받기</button>
     <div class="sec">
