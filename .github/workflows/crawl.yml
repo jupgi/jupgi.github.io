@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "jupgi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add deals.json archive
+          git add deals.json archive index.html
           git diff --cached --quiet && exit 0
           git commit -m "핫딜 업데이트 $(TZ=Asia/Seoul date +'%m-%d %H:%M')"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
