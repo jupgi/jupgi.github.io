@@ -54,6 +54,8 @@
   .admin-panel .err { color:var(--bad); font-size:13px; margin-top:8px; }
   .admin-panel textarea { width:100%; box-sizing:border-box; min-height:90px; resize:vertical; border:1.5px solid var(--line); border-radius:8px; padding:10px; font-size:14px; font-family:inherit; margin-top:4px; }
   .admin-panel .ok { color:var(--point); font-size:13px; margin-top:8px; }
+  .fab-feedback { position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:15; border:0; background:var(--text); color:#fff; border-radius:999px; padding:12px 16px; font-size:13px; font-weight:600; box-shadow:0 4px 16px rgba(0,0,0,.2); cursor:pointer; }
+  .fab-feedback:active { opacity:.85; }
   .search { display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:0 14px; height:50px; }
   .search:focus-within { border-color:var(--point); }
   .search svg { flex:none; color:var(--sub); }
@@ -179,7 +181,7 @@
   <!-- SEO_SNAPSHOT_START -->
   <!-- SEO_SNAPSHOT_END -->
   </noscript>
-  <footer>딜 출처: 뽐뿌 · 클리앙 · 루리웹. 자세한 내용은 각 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.<br><a href="#" id="footAlert" style="color:inherit">🔔 텔레그램 키워드 알림 받기</a> · <a href="#" id="footFeedback" style="color:inherit">💬 개발자에게 전달하기</a></footer>
+  <footer>딜 출처: 뽐뿌 · 클리앙 · 루리웹. 자세한 내용은 각 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.<br><a href="#" id="footAlert" style="color:inherit">🔔 텔레그램 키워드 알림 받기</a></footer>
 </div>
 
 <div class="dim" id="dim"></div>
@@ -188,6 +190,7 @@
   <button class="close" id="close" aria-label="닫기">✕</button>
   <div id="sheetBody"></div>
 </section>
+<button class="fab-feedback" id="fabFeedback">💬 개발자에게 전달</button>
 
 <script>
 const CATS = ["전체","식품","생활","디지털","패션","기타"];
@@ -542,7 +545,7 @@ async function connectTelegram() {
 }
 $("bell").onclick = () => openAlert(words().length ? [$("q").value.trim()] : []);
 $("footAlert").onclick = (e) => { e.preventDefault(); openAlert(); };
-$("footFeedback").onclick = (e) => { e.preventDefault(); openFeedback(); };
+$("fabFeedback").onclick = () => openFeedback();
 
 function openFeedback() {
   closeAdminPanel();
