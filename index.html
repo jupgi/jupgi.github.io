@@ -327,11 +327,13 @@ function render() {
 }
 function chips() { $("chips").innerHTML = CATS.map((c) => `<button class="chip${c === cat ? " on" : ""}" data-c="${c}">${c}</button>`).join(""); }
 $("chips").onclick = (e) => { const c = e.target.dataset.c; if (c) { cat = c; chips(); render(); } };
-// 쇼핑몰(지마켓/옥션/네이버 등) 칩은 데이터에 있는 쇼핑몰을 빈도순으로 뽑아요
+// 쇼핑몰(지마켓/옥션/네이버 등) 칩은 데이터에 있는 쇼핑몰을 빈도순으로 뽑아요 (쿠팡은 항상 맨 앞 고정)
 function shopList() {
   const counts = {};
   groups.forEach((d) => { if (d.shop) counts[d.shop] = (counts[d.shop] || 0) + 1; });
-  return ["전체", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 12)];
+  const rest = Object.keys(counts).filter((s) => s !== "쿠팡").sort((a, b) => counts[b] - counts[a]).slice(0, 11);
+  const pinned = counts["쿠팡"] ? ["쿠팡"] : [];
+  return ["전체", ...pinned, ...rest];
 }
 function shopChips() { $("shopChips").innerHTML = shopList().map((s) => `<button class="chip${s === shop ? " on" : ""}" data-s="${esc(s)}">${esc(s)}</button>`).join(""); }
 $("shopChips").onclick = (e) => { const s = e.target.dataset.s; if (s) { shop = s; shopChips(); render(); } };
