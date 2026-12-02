@@ -3,7 +3,6 @@
 모으는 곳 (모두 robots.txt에서 허용된 목록 페이지만 읽어요)
 - 뽐뿌   뽐뿌게시판      /zboard/zboard.php?id=ppomppu
 - 클리앙 알뜰구매        /service/board/jirum        (첫 페이지만, ?가 붙은 주소는 금지라서)
-- 루리웹 핫딜/예판       /market/board/1020
 
 - 제목·쇼핑몰·가격·댓글/추천 수·글 번호만 저장하고 본문은 가져오지 않아요.
 - 페이지 사이에 몇 초씩 쉬어서 사이트에 부담을 주지 않아요.
@@ -210,71 +209,6 @@ def parse_clien(html: str):
     return deals
 
 
-# ---------- 루리웹 ----------
-
-def ruliweb_time(text: str, now: datetime) -> datetime | None:
-    """목록에는 오늘 글은 '20:45', 지난 글은 '2026.11.26'처럼만 나와요."""
-    text = text.strip()
-    try:
-        if re.fullmatch(r"\d{1,2}:\d{2}", text):
-            h, mi = map(int, text.split(":"))
-            t = now.replace(hour=h, minute=mi, second=0, microsecond=0)
-            return t - timedelta(days=1) if t > now + timedelta(minutes=5) else t
-        if re.fullmatch(r"\d{4}\.\d{2}\.\d{2}", text):
-            return datetime.strptime(text, "%Y.%m.%d").replace(hour=12, tzinfo=KST)
-        if re.fullmatch(r"\d{2}\.\d{2}\.\d{2}", text):
-            return datetime.strptime(text, "%y.%m.%d").replace(hour=12, tzinfo=KST)
-    except ValueError:
-        pass
-    return None
-
-
-def parse_ruliweb(html: str):
-    soup = BeautifulSoup(html, "html.parser")
-    now = datetime.now(KST)
-    deals = []
-    for row in soup.select("tr.table_body"):
-        classes = row.get("class", [])
-        if "notice" in classes or "best" in classes or any("_ad" in c for c in classes):
-            continue
-        no_td = row.select_one("td.id")
-        link = row.select_one("a.subject_link")
-        if not no_td or not link or not no_td.get_text(strip=True).isdigit():
-            continue
-        no = no_td.get_text(strip=True)
-        reply = link.select_one(".num_reply")
-        comments = to_int(reply.get_text()) if reply else 0
-        if reply:
-            reply.extract()
-        tag = link.select_one(".subject_tag")
-        shop = tag.get_text(strip=True).strip("[]") if tag else ""
-        if tag:
-            tag.extract()
-        title = link.get_text(" ", strip=True)
-        subj_td = row.select_one("td.subject")
-        ended = "[종료]" in (subj_td.get_text() if subj_td else "")  # 종료 표시는 링크 밖에 붙어 있어요
-        m = re.match(r"\s*\[종료\]\s*(.*)", title)
-        if m:
-            ended, title = True, m.group(1)
-        if not shop:
-            m = re.match(r"\s*\[([^\]]{1,20})\]\s*(.*)", title)
-            if m:
-                shop, title = m.group(1), m.group(2)
-        if shop == "종료":
-            ended, shop = True, ""
-        posted = ruliweb_time(row.select_one("td.time").get_text() if row.select_one("td.time") else "", now)
-        if not posted:
-            continue
-        cat = row.select_one("td.divsn")
-        rec = row.select_one("td.recomd")
-        deals.append(make_deal(
-            "ruliweb", no, shop, title, posted,
-            cat.get_text(strip=True) if cat else "",
-            comments, to_int(rec.get_text() if rec else ""), ended,
-        ))
-    return deals
-
-
 SOURCES = {
     "ppomppu": {
         "pages": [f"https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu&page={p}" for p in (1, 2, 3)],
@@ -285,11 +219,6 @@ SOURCES = {
         "pages": ["https://www.clien.net/service/board/jirum"],
         "encoding": None,
         "parse": parse_clien,
-    },
-    "ruliweb": {
-        "pages": ["https://bbs.ruliweb.com/market/board/1020"],
-        "encoding": None,
-        "parse": parse_ruliweb,
     },
 }
 
@@ -374,7 +303,7 @@ SNAPSHOT_MAX = 80
 DEAL_URL = {
     "ppomppu": lambda no: f"https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no={no}",
     "clien": lambda no: f"https://www.clien.net/service/board/jirum/{no}",
-    "ruliweb": lambda no: f"https://bbs.ruliweb.com/market/board/1020/read/{no}",
+    "ruliweb": lambda no: f"https://bbs.ruliweb.com/market/board/1020/read/{no}",  # 더는 새로 안 모으지만, 아직 남아있는 지난 글 링크용으로 둬요
 }
 
 
