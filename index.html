@@ -85,6 +85,9 @@
   .price { font-size:17px; font-weight:700; letter-spacing:-0.02em; }
   .ship { font-size:12px; color:var(--sub); }
   .unit { display:block; font-weight:600; color:#3a3a3c; font-size:12px; margin-top:1px; }
+  .price-badge { display:inline-block; margin-left:5px; font-size:10px; font-weight:700; padding:1px 6px; border-radius:6px; vertical-align:middle; }
+  .price-badge.best { background:#ffe9e3; color:var(--point); }
+  .price-badge.good { background:var(--good-soft); color:var(--good); }
   .d-unit { display:inline-block; margin-top:8px; background:#f1f1f4; border-radius:8px; padding:4px 9px; font-size:13px; font-weight:600; }
   .stats { margin-left:auto; display:flex; gap:10px; font-size:12px; color:var(--sub); }
   .empty { text-align:center; color:var(--sub); padding:60px 0; font-size:14px; line-height:1.6; }
@@ -170,6 +173,7 @@
       <button type="button" id="clear" aria-label="지우기">✕</button>
     </label>
     <nav class="chips" id="chips"></nav>
+    <nav class="chips" id="shopChips"></nav>
     <div class="sortrow" id="sortrow">
       <button class="sort" data-s="latest">🕐 최신순</button>
       <button class="sort" data-s="popular">🔥 인기순</button>
@@ -179,90 +183,7 @@
   <main class="list" id="list"><div class="loading">딜을 불러오는 중…</div></main>
   <noscript>
   <!-- SEO_SNAPSHOT_START -->
-<h2>최근 핫딜</h2>
-<ul>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753582">네파 남녀공용 에센셜 슈퍼롱다운 롱패딩 · 134,850원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753581">1++ 등급 한우 양지 국거리 600g · 28,520원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753580">호올스 스틱 27.9g 14개입 · 8,270원 · 옥션</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753579">프로스펙스 피치기모 동내의 2종세트 · 8,990원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753578">에디션 비큐나 카라티셔츠 · 16,220원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753577">칸쵸 호빵 4종 · 11,600원 · 에이블리</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753576">한돈 1등급 구이용 목살 1kg · 14,880원 · 11번가</a></li>
-<li><a href="https://www.clien.net/service/board/jirum/19301586">Stark Kettlebell 일시 무료 · 가격 확인 · iOS/Android</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753575">국내산 안심 순살닭갈비 750g2팩 총 1.5kg · 12,900원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753574">고흥 골드키위 소과 2kg · 5,840원 · 남도장터</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753573">듀오락 베이비 아기 유산균 유당프리 30포 2개+10일분 추가증정 · 51,840원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753572">뉴발란스 M1906RES · 카카오145,220원 · 무신사</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753571">먹는 이뮨 알로에 베라 젤리 스틱 겔 전잎 60포 대용량+리유저블백 증정 · 24,450원 · 옥션</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753570">타이벡 4.5kg 로얄과 · 10,900원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753569">피쉬랩 고등어살 특대형 150g 12팩(총1.8kg) · 26,520원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753568">에디션 F/W 고급소재 워셔블 이너모음 · 12,800원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753567">초벌 소곱창 200g + 특제소스 30g · 4,490원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753566">김규흔한과 패스츄리 꿀약과 40개입 400g · 7,524원 · W컨셉</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753565">크리넥스 3겹 울트라클린 화이트 25M 30롤 2팩 · 25,910원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753564">우진남도한우 1+등급 암소 안심 구이용 200g · 23,000원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753563">네파 남녀 업사이폰 튜브 구스다운 · 157,610원 · 롯데온</a></li>
-<li><a href="https://www.clien.net/service/board/jirum/19301573">아이패드 미니 7 셀룰러 256GB, 85.14만원 · 가격 확인 · 11번가</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753562">제주 황금향 가정용 2kg 중과 · 7,990원 · 11번가</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753561">26년 거창 햇 부사사과 2kg · 7,740원 · 경남몰</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753560">코카콜라 제로 190ml 30캔+제로레몬 30캔 (총60캔)+증정 2종등 다양 · 28,580원 · 신세계쇼핑</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753559">두메산골 냉장 생 오리슬라이스 1kg · 10,900원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753558">국내산 햇단감 가정용 10kg 91~120과 · 8,970원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753557">국물 소갈비찜 1.3kg · 13,560원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753556">폴햄 코듀로이 팬츠 · 20,790원 · 옥션</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753555">국내산 산지직송 설향 딸기 350g 20과 내외 · 11,540원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753554">블루브릭 패딩/가디건/바지 외 (다양/무료) · 가격 확인 · 자사몰</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753553">국내산 냉장 돼지갈비 찜용 1kg · 10,810원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753552">일꼬르소 발마칸 코트/헤링본 외 타임딜 · 204,760원 · LF몰</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753551">화산송이 모공 바하 클렌징 폼 150g 3개 · 17,210원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753550">망고 스테인리스 필터없는 IPX5 방수 직수 비데 · 99,840원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753549">한돈 꼬들살 400g 2팩 · 11,360원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753548">레노버 샤오신패드 Pro 13 2026 태블릿PC 13인치 AI 패드 8+128G 중국내수용 (관부가세포함) · 325,900원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753547">맥심 커피믹스 190T 골라담기 · 24,719원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753546">리스테린 쿨민트 입냄새제거 구강청결제 1L 3개 · 네멤가15,660 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753545">에이스침대 BMA1139-E CA3등급/SS(슈퍼싱글사이즈) · 삼성 농협 959,890원 · SK스토아</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753544">삼성 비스포크 AI 김치냉장고 4도어 1등급 RK70F49M1A 490L 코타 화이트 · 1,698,180원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753543">GAP 스웨이드 부츠 T멤버십 · 15,900원 · 11번가</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753542">무선 제로 슬림 핸디 청소기 · 9,570원 · 토스</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753541">부대찌개 600g 5개 · 20,250원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753540">한일테크 절전형 무자계 전기장판 전기매트 싱글 · 19,860원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753539">순수한 서리태 두유 100 190ml 32팩 · 19,800원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753538">토스에서 CJ더마켓 20% 할인 쿠폰을 받을 수 있어요 · 가격 확인 · 기타</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753537">터치 고농축 아토캡파우치 라벤더 캡슐세제 8g 120개입 · 6,900원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753536">프로젝트엠 스트레치 슬랙스 팬츠 · 13,070원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753535">국내산 호풍미 호박고구마 5kg · 9,900원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753534">블랙야크 남녀공용 L몬트벤치 롱패딩 · 91,740원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753533">홋카이도 자유여행 3박4일 · 564,450원~ · 롯데온</a></li>
-<li><a href="https://bbs.ruliweb.com/market/board/1020/read/109558">닌텐도 스위치 2 본체 · 698,000원 + 삼성월렛머니 5% · 컬리</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753532">크라운 빅파이 대용량 324g 딸기 3개+거제유자 1개 · 12800원 · 톡딜</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753531">에이서 아스파이어 고 14 노트북 AG14-I71M-55EA+파우치증정 · 839,000원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753530">송병장 핫팩 30개 · 11790원 무배 · 11번가</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753529">컬럼비아 남성 그레이트 하트 마운틴 하프집 티셔츠 · 30,150원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753528">JBL Tune 780NC ANC 오버이어 무선 헤드폰 · 78,900원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753527">네파 26/FW 신상 남여공용 사이폰 푸퍼 다운자켓 · 105,720원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753526">2080 오리지날 칫솔 탄력모/미세모 2종 5+5개입 3세트 총30개 · 카드 9,990원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753525">아르보 헨리넥니트 · 19,800원 · 무신사</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753524">데일리 바디로션 모이스처 400ml 2개+20ml 4개 · 18,500원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753523">플로캄 디퓨저 519ml 2개입 · 12,400원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753522">[네이버 이리온몰] 이즈칸 반려묘 사료 체험팩 300g · 2,000원 · 기타</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753521">플랙커스 트윈라인 치실 300개입 · 12,000원 · 11번가</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753520">앤커 사운드코어 에어로클립 2 무선 오픈형 블루투스 이어폰 D1105 · 212,900원 · 공식몰</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753519">오레오 윈터에디션 10개(5+5) 골라담기 · 9,430원 · 톡딜</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753518">센텔리안24 마데카크림 타이트 리프팅 50ml 6개+15ml 1개 · 47,950원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753517">치과칫솔 어금니 첨단 교정 칫솔 12개 · 7,900원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753516">제주 고당도 노지감귤 3kg/5kg · 9,200원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753515">GNC 밀크씨슬 1300mg 120정 2통 · 116,300원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753514">미라클 하이브리드 자동차 와이퍼 2+2 총 4개 · 9,600원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753513">오키지 다용도 자석 밀폐 보관클립 크림화이트 6개 · 7,900원 · 쿠팡</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753512">허먼밀러 뉴에어론 풀체어 헤드레스트 포함 · 837,000원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753511">차오차이 짜장, 마파, 짬뽕, 마라탕 3+3+3 골라담기 + 2개 · 15,900원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753510">고향노을 늘편푸드 순살 장어탕 1kg · 8,330원 · 푸드폴리스</a></li>
-<li><a href="https://bbs.ruliweb.com/market/board/1020/read/109557">그랑블루 판타지 리링크 엔드리스 라그나로크 12월 특가  · 가격 확인 · 다이렉트게임즈</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753509">영광법성포 특품굴비세트 20마리 진공포장 · 21,900원 · 남도장터</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753508">스파클 2L 30통 · 카카오페이 머니가 12,690원 · 11번가</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=753507">제주 타이벡 감귤 5kg · 7,500원 · 네이버</a></li>
-</ul>
-<!-- SEO_SNAPSHOT_END -->
+  <!-- SEO_SNAPSHOT_END -->
   </noscript>
   <footer>딜 출처: 뽐뿌 · 클리앙 · 루리웹. 자세한 내용은 각 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.<br><a href="#" id="footAlert" style="color:inherit">🔔 텔레그램 키워드 알림 받기</a></footer>
 </div>
@@ -278,7 +199,7 @@
 <script>
 const CATS = ["전체","식품","생활","디지털","패션","기타"];
 const STOP = new Set(["무료","무배","무료배송","유배","특가","할인","쿠폰","역대가","최저가","핫딜","증정","행사","세트","단독","신상","정품","국내","국산","무료반품","카드","오늘","한정","타임딜","적립","최대","추가"]);
-let deals = [], cat = "전체";
+let deals = [], cat = "전체", shop = "전체";
 let sortMode = "latest";
 try { sortMode = localStorage.getItem("sortMode") || "latest"; } catch {}
 const $ = (id) => document.getElementById(id);
@@ -352,10 +273,44 @@ function unitPrice(d) {
 }
 const unitText = (u) => u ? `${u.label} ${Math.round(u.value).toLocaleString("ko-KR")}원` : "";
 
+/* ---------- 목록에서 바로 보이는 '최근 30일 대비' 뱃지 ---------- */
+// 상품명 앞 2개 키워드 + 단가 종류(ml/g/ea)로 대략 묶어서 비교해요 (상세 비교보다는 단순한 추정치)
+let priceIdx = null;
+const priceKey = (name) => keywords(name).slice(0, 2).map(norm).join(" ");
+async function buildPriceIndex() {
+  const archive = await loadArchive();
+  const idx = new Map();
+  for (const x of archive) {
+    const u = unitPrice(x);
+    if (!u) continue;
+    const key = priceKey(x.name);
+    if (!key) continue;
+    const k = key + "|" + u.kind;
+    if (!idx.has(k)) idx.set(k, []);
+    idx.get(k).push(u.value);
+  }
+  idx.forEach((arr) => arr.sort((a, b) => a - b));
+  priceIdx = idx;
+}
+function priceBadge(d) {
+  if (!priceIdx) return "";
+  const u = unitPrice(d);
+  if (!u) return "";
+  const key = priceKey(d.name);
+  if (!key) return "";
+  const arr = priceIdx.get(key + "|" + u.kind);
+  if (!arr || arr.length < 3) return "";
+  const min = arr[0], med = arr[Math.floor((arr.length - 1) / 2)];
+  if (u.value <= min * 1.02) return ` <span class="price-badge best">30일 최저</span>`;
+  const pct = Math.round((1 - u.value / med) * 100);
+  if (pct >= 10) return ` <span class="price-badge good">${pct}% 저렴</span>`;
+  return "";
+}
+
 /* ---------- 목록 ---------- */
 function render() {
   const q = $("q").value.trim(), ws = words().map(norm);
-  const shown = groups.filter((d) => (cat === "전체" || d.category === cat) && ws.every((w) => hit(norm(d.name + d.shop), w)));
+  const shown = groups.filter((d) => (cat === "전체" || d.category === cat) && (shop === "전체" || d.shop === shop) && ws.every((w) => hit(norm(d.name + d.shop), w)));
   if (sortMode === "popular") shown.sort((a, b) => (b.likes ?? 0) * 2 + (b.comments ?? 0) - ((a.likes ?? 0) * 2 + (a.comments ?? 0)));
   else shown.sort((a, b) => b.postedAt.localeCompare(a.postedAt));
   $("box").classList.toggle("has-text", $("q").value.length > 0);
@@ -364,7 +319,7 @@ function render() {
     <div class="deal${d.ended ? " ended" : ""}" data-id="${esc(d.id)}" role="button" tabindex="0">
       <div class="meta"><span class="shop">${esc(d.shop)}</span><span>${ago(d.postedAt)}</span>${d.ended ? '<span class="end">종료</span>' : ""}<span class="src">${[d, ...(d.also || [])].map((x) => SRC[x.source] || x.source).join(" · ")}</span></div>
       <p class="title">${mark(d.name)}</p>
-      <div class="bottom"><span class="price">${esc(d.price || "가격 확인")}</span><span class="ship">${esc(d.ship)}${unitPrice(d) ? `<b class="unit">${unitText(unitPrice(d))}</b>` : ""}</span>
+      <div class="bottom"><span class="price">${esc(d.price || "가격 확인")}</span><span class="ship">${esc(d.ship)}${unitPrice(d) ? `<b class="unit">${unitText(unitPrice(d))}${priceBadge(d)}</b>` : ""}</span>
         <span class="stats"><span>💬 ${d.comments ?? 0}</span><span>👍 ${d.likes ?? 0}</span></span></div>
       ${tagsOf(d).length ? `<div class="tags">${tagsOf(d).map((t) => `<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join("")}</div>` : ""}
     </div>`).join("")
@@ -372,6 +327,14 @@ function render() {
 }
 function chips() { $("chips").innerHTML = CATS.map((c) => `<button class="chip${c === cat ? " on" : ""}" data-c="${c}">${c}</button>`).join(""); }
 $("chips").onclick = (e) => { const c = e.target.dataset.c; if (c) { cat = c; chips(); render(); } };
+// 쇼핑몰(지마켓/옥션/네이버 등) 칩은 데이터에 있는 쇼핑몰을 빈도순으로 뽑아요
+function shopList() {
+  const counts = {};
+  groups.forEach((d) => { if (d.shop) counts[d.shop] = (counts[d.shop] || 0) + 1; });
+  return ["전체", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 12)];
+}
+function shopChips() { $("shopChips").innerHTML = shopList().map((s) => `<button class="chip${s === shop ? " on" : ""}" data-s="${esc(s)}">${esc(s)}</button>`).join(""); }
+$("shopChips").onclick = (e) => { const s = e.target.dataset.s; if (s) { shop = s; shopChips(); render(); } };
 function sortRow() { $("sortrow").querySelectorAll(".sort").forEach((b) => b.classList.toggle("on", b.dataset.s === sortMode)); }
 $("sortrow").onclick = (e) => {
   const b = e.target.closest(".sort"); if (!b) return;
@@ -478,6 +441,7 @@ function openDeal(id) {
     <p class="hint" style="text-align:center"><a href="${esc(coupangSearchUrl(d))}" target="_blank" rel="noopener" style="color:#4c00bd;font-weight:600">🔍 쿠팡에서 이 상품 직접 검색해보기</a></p>
     ${(d.also || []).length ? `<p class="also">같은 딜:${d.also.map((x) => `<a href="${esc(urlOf(x))}" target="_blank" rel="noopener">${SRC[x.source]} 원문</a>`).join("")}</p>` : ""}
     <button class="alert-btn" id="alertThis">🔔 이 상품 새 딜 알림 받기</button>
+    <button class="alert-btn" id="shareThis" style="border-color:#3a3a3c;color:#3a3a3c;margin-top:8px">🔗 이 딜 공유하기</button>
     <div class="sec">
       <h2>최근 30일 비슷한 딜</h2>
       <form class="term" id="termForm"><input id="term" placeholder="비교할 상품 이름" enterkeyhint="search"><button>비교</button></form>
@@ -485,6 +449,7 @@ function openDeal(id) {
     </div>`;
   $("termForm").onsubmit = (e) => { e.preventDefault(); compare($("term").value.trim()); $("term").blur(); };
   $("alertThis").onclick = () => openAlert([$("term").value.trim() || keywords(d.name).slice(0, 2).join(" ")].filter(Boolean));
+  $("shareThis").onclick = (e) => shareDeal(e.currentTarget, d);
   $("sheetBody").querySelectorAll("[data-bell]").forEach((b) => b.onclick = () => openAlert([b.dataset.bell]));
   $("sheetBody").querySelectorAll("[data-search]").forEach((b) => b.onclick = () => { closeSheet(); searchTag(b.dataset.search); });
   $("sheet").classList.add("on"); $("dim").classList.add("on"); document.body.classList.add("lock");
@@ -497,6 +462,22 @@ function openDeal(id) {
     compare(t);
   }).catch(() => { $("compare").innerHTML = '<div class="loading">지난 딜을 불러오지 못했어요.</div>'; });
 }
+// 상품 상세의 '공유하기' → #deal-id 링크를 네이티브 공유시트나 클립보드로 보내요
+async function shareDeal(btn, d) {
+  const url = `https://jupgi.github.io/#deal-${encodeURIComponent(d.id)}`;
+  if (navigator.share) {
+    try { await navigator.share({ title: "딜줍기 · " + d.name, text: d.name, url }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    const orig = btn.textContent;
+    btn.textContent = "✅ 링크를 복사했어요!";
+    setTimeout(() => { btn.textContent = orig; }, 1500);
+  } catch (e) {
+    prompt("아래 링크를 복사해 주세요", url);
+  }
+}
 function closeSheet(fromPop) {
   $("sheet").classList.remove("on"); $("dim").classList.remove("on"); document.body.classList.remove("lock");
   current = null;
@@ -505,6 +486,37 @@ function closeSheet(fromPop) {
 $("close").onclick = () => closeSheet();
 $("dim").onclick = () => closeSheet();
 addEventListener("popstate", () => { if ($("sheet").classList.contains("on")) closeSheet(true); });
+
+// 시트를 아래로 스와이프하면 닫혀요 (맨 위로 스크롤된 상태에서 시작했을 때만)
+(function () {
+  const sheetEl = $("sheet");
+  let dragging = false, startY = 0, dy = 0, startTime = 0;
+  function onStart(e) {
+    if (!sheetEl.classList.contains("on") || sheetEl.scrollTop > 0) return;
+    dragging = true; dy = 0;
+    startY = e.touches[0].clientY;
+    startTime = Date.now();
+  }
+  function onMove(e) {
+    if (!dragging) return;
+    dy = e.touches[0].clientY - startY;
+    if (dy <= 0) { dy = 0; return; }
+    e.preventDefault();
+    sheetEl.style.transition = "none";
+    sheetEl.style.transform = `translateY(${dy}px)`;
+  }
+  function onEnd() {
+    if (!dragging) return;
+    dragging = false;
+    sheetEl.style.transition = "";
+    sheetEl.style.transform = "";
+    const velocity = dy / Math.max(Date.now() - startTime, 1);
+    if (dy > 120 || (dy > 40 && velocity > 0.5)) closeSheet();
+  }
+  sheetEl.addEventListener("touchstart", onStart, { passive: true });
+  sheetEl.addEventListener("touchmove", onMove, { passive: false });
+  sheetEl.addEventListener("touchend", onEnd);
+})();
 
 async function compare(term) {
   const d = current; if (!d) return;
@@ -644,7 +656,7 @@ function openFeedback() {
     <div class="err" id="fbErr" style="display:none"></div>
     <div class="ok" id="fbOk" style="display:none">전달했어요. 읽어볼게요, 감사합니다!</div>
     <div class="sales-edit">
-      <button id="fbSend" style="flex:1">보내기</button>
+      <button id="fbSend" style="flex:1;padding:12px 14px">보내기</button>
     </div>`;
   panel.querySelector(".close").onclick = closeAdminPanel;
   document.body.append(dim, panel);
@@ -783,8 +795,9 @@ async function openFromHash() {
     $("list").innerHTML = '<div class="empty">딜 목록을 불러오지 못했어요.<br>잠시 뒤 새로고침해 주세요.</div>';
     return;
   }
-  chips(); sortRow(); render();
+  chips(); shopChips(); sortRow(); render();
   openFromHash();
+  buildPriceIndex().then(render).catch(() => {});
 })();
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "525f599e8faf4b93abb5361d0fa8dc72"}'></script>
