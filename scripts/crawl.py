@@ -111,7 +111,7 @@ def to_int(text) -> int:
     return int(m.group()) if m else 0
 
 
-def make_deal(source, no, shop, title, posted, raw_cat, comments, likes, ended):
+def make_deal(source, no, shop, title, posted, raw_cat, comments, likes, ended, img=""):
     name, price, ship = split_price(title)
     if re.fullmatch(r"[\d,]+원?", ship or ""):
         ship = f"배송비 {ship.rstrip('원')}원"
@@ -129,6 +129,7 @@ def make_deal(source, no, shop, title, posted, raw_cat, comments, likes, ended):
         "likes": likes,
         "ended": bool(ended),
         "postedAt": posted.isoformat(),
+        "img": img or "",
     }
 
 
@@ -169,12 +170,19 @@ def parse_ppomppu(html: str):
         rec = row.select_one("td.baseList-rec")
         comments = row.select_one("span.baseList-c")
         classes = " ".join(link.get("class", []))
+        thumb = row.select_one("a.baseList-thumb img")
+        img_src = (thumb.get("src", "") if thumb else "").split("?")[0]
+        if img_src.startswith("//"):
+            img_src = "https:" + img_src
+        if "noimage" in img_src:
+            img_src = ""
         deals.append(make_deal(
             "ppomppu", no.group(1), shop, title, posted,
             cat_el.get_text(strip=True).strip("[]") if cat_el else "",
             to_int(comments.get_text() if comments else ""),
             to_int(rec.get_text() if rec else ""),
             "end" in classes or "종료" in title,
+            img_src,
         ))
     return deals
 
@@ -199,12 +207,15 @@ def parse_clien(html: str):
             continue
         cat = row.select_one(".keyword .icon_keyword")
         like = row.select_one(".list_symph em") or row.select_one(".list_votes")
+        thumb = row.select_one(".list_thumbnail img")
+        img_src = (thumb.get("src", "") if thumb else "").split("?")[0]
         deals.append(make_deal(
             "clien", no, shop, title, posted,
             cat.get_text(strip=True) if cat else "",
             to_int(row.get("data-comment-count", "")),
             to_int(like.get_text() if like else ""),
             "sold_out" in row.get("class", []) or "종료" in title[:6],
+            img_src,
         ))
     return deals
 
@@ -231,6 +242,7 @@ def upgrade(d: dict) -> dict:
         d = {**d, "source": "ppomppu", "no": d["id"], "id": f"ppomppu:{d['id']}"}
     d.setdefault("source", d["id"].split(":")[0])
     d.setdefault("no", int(d["id"].split(":")[1]))
+    d.setdefault("img", "")
     for k in ("title", "url", "rawCategory"):
         d.pop(k, None)
     return d
