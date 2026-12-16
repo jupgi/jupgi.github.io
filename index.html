@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f6f6f8">
+<meta name="theme-color" content="#f4f4f7">
 <title>줍줍딜 · 핫딜 모아보기</title>
 <meta name="google-site-verification" content="gmjE53mt0JzT102ZeIDYmjDXEcgSlJLVlqC12OPBMYs" />
 <meta name="naver-site-verification" content="bbd512b044ea7b4d2c043967b93f8c3ef32edb38" />
 <meta name="description" content="뽐뿌·클리앙·루리웹 핫딜을 모아보고, 30일 가격을 비교하고, 키워드 알림을 받아요.">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="icon" href="icons/favicon-16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -30,141 +32,160 @@
 <meta name="twitter:description" content="뽐뿌·클리앙·루리웹 핫딜을 모아보고, 30일 가격을 비교하고, 키워드 알림을 받아요.">
 <meta name="twitter:image" content="https://jupgi.github.io/icons/og-image.png">
 <style>
-  :root { --bg:#f6f6f8; --card:#fff; --text:#1d1d1f; --sub:#8a8a8e; --line:#ececf0; --point:#ff5a36; --point-soft:#fff1ed; --good:#12a150; --good-soft:#e8f7ee; --bad:#d64545; --bad-soft:#fdecec; }
+  :root {
+    --bg:#f4f4f7; --card:#fff; --text:#17171a; --sub:#8b8d95; --sub2:#c1c2c8; --line:#ececf0;
+    --point:#ff5a36; --point2:#ff7a52; --point-soft:#fff1ed; --good:#0aa155; --good-soft:#e7f8ee;
+    --bad:#e14b4b; --bad-soft:#fdecec; --tg:#229ed9;
+    --shadow-sm:0 1px 2px rgba(23,23,26,.04), 0 1px 1px rgba(23,23,26,.03);
+    --shadow-md:0 2px 10px rgba(23,23,26,.06), 0 1px 2px rgba(23,23,26,.04);
+    --shadow-lg:0 16px 40px rgba(23,23,26,.14);
+    --r-sm:10px; --r-md:14px; --r-lg:18px; --r-xl:24px;
+    --ease:cubic-bezier(.2,.7,.3,1);
+  }
   * { box-sizing:border-box; }
   html, body { margin:0; background:var(--bg); color:var(--text);
-    font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; }
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased; }
   body.lock { overflow:hidden; }
-  .wrap { max-width:640px; margin:0 auto; padding:0 16px 40px; }
-  header { position:sticky; top:0; z-index:5; background:var(--bg); padding:calc(14px + env(safe-area-inset-top)) 0 10px; }
-  .brand { display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 12px; }
-  .brand h1 { margin:0; font-size:22px; letter-spacing:-0.03em; }
+  a { -webkit-tap-highlight-color:transparent; }
+  button { -webkit-tap-highlight-color:transparent; font-family:inherit; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 16px 48px; }
+  header { position:sticky; top:0; z-index:5; background:rgba(244,244,247,.85); backdrop-filter:saturate(180%) blur(14px); -webkit-backdrop-filter:saturate(180%) blur(14px); padding:calc(14px + env(safe-area-inset-top)) 0 10px; margin:0 -16px; padding-left:16px; padding-right:16px; }
+  .brand { display:flex; align-items:center; justify-content:space-between; margin:0 2px 14px; }
+  .brand h1 { margin:0; font-size:23px; font-weight:800; letter-spacing:-0.04em; }
   .brand h1 b { color:var(--point); }
-  .brand small { color:var(--sub); font-size:12px; }
+  .brand small { color:var(--sub2); font-size:11px; font-weight:500; }
   #brandTitle { cursor:default; user-select:none; }
-  .admin-dim { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:60; }
-  .admin-panel { position:fixed; left:12px; right:12px; bottom:12px; max-width:420px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.2); z-index:61; }
-  .admin-panel h3 { margin:0 0 12px; font-size:15px; display:flex; justify-content:space-between; align-items:center; }
-  .admin-panel .close { background:none; border:0; color:var(--sub); font-size:18px; cursor:pointer; padding:0; line-height:1; }
+  .admin-dim { position:fixed; inset:0; background:rgba(15,15,18,.5); backdrop-filter:blur(2px); z-index:60; }
+  .admin-panel { position:fixed; left:12px; right:12px; bottom:12px; max-width:420px; margin:0 auto; background:var(--card); border-radius:var(--r-lg); padding:20px; box-shadow:var(--shadow-lg); z-index:61; }
+  .admin-panel h3 { margin:0 0 12px; font-size:15px; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+  .admin-panel .close { background:#f1f1f4; border:0; color:var(--sub); font-size:14px; width:28px; height:28px; border-radius:50%; cursor:pointer; padding:0; line-height:1; }
   .admin-panel .row { display:flex; justify-content:space-between; margin:6px 0; font-size:13px; color:var(--sub); }
   .admin-panel .row b { color:var(--text); font-size:14px; }
   .admin-panel .sales-edit { display:flex; gap:8px; margin-top:12px; }
-  .admin-panel .sales-edit input { flex:1; min-width:0; border:1.5px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px; }
-  .admin-panel .sales-edit button { border:0; background:var(--point); color:#fff; padding:0 14px; border-radius:8px; font-weight:600; cursor:pointer; }
+  .admin-panel .sales-edit input { flex:1; min-width:0; border:1.5px solid var(--line); border-radius:var(--r-sm); padding:9px 11px; font-size:14px; background:#fafafb; }
+  .admin-panel .sales-edit button { border:0; background:var(--point); color:#fff; padding:0 14px; border-radius:var(--r-sm); font-weight:700; cursor:pointer; }
   .admin-panel .err { color:var(--bad); font-size:13px; margin-top:8px; }
-  .admin-panel textarea { width:100%; box-sizing:border-box; min-height:90px; resize:vertical; border:1.5px solid var(--line); border-radius:8px; padding:10px; font-size:14px; font-family:inherit; margin-top:4px; }
-  .admin-panel .ok { color:var(--point); font-size:13px; margin-top:8px; }
-  .fab-feedback { position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:15; border:0; background:var(--text); color:#fff; border-radius:999px; padding:12px 16px; font-size:13px; font-weight:600; box-shadow:0 4px 16px rgba(0,0,0,.2); cursor:pointer; }
-  .fab-feedback:active { opacity:.85; }
-  .search { display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:0 14px; height:50px; }
-  .search:focus-within { border-color:var(--point); }
-  .search svg { flex:none; color:var(--sub); }
-  .search input { flex:1; min-width:0; border:0; outline:0; font-size:16px; background:transparent; color:var(--text); }
+  .admin-panel textarea { width:100%; box-sizing:border-box; min-height:90px; resize:vertical; border:1.5px solid var(--line); border-radius:var(--r-sm); padding:11px; font-size:14px; font-family:inherit; margin-top:4px; background:#fafafb; }
+  .admin-panel textarea:focus { outline:0; border-color:var(--point); background:#fff; }
+  .admin-panel .ok { color:var(--point); font-size:13px; font-weight:600; margin-top:8px; }
+  .fab-feedback { position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:15; border:0; background:var(--text); color:#fff; border-radius:999px; padding:13px 18px; font-size:13px; font-weight:700; box-shadow:0 8px 24px rgba(23,23,26,.28); cursor:pointer; transition:transform .15s var(--ease); }
+  .fab-feedback:active { transform:scale(.94); }
+  .search { display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid transparent; box-shadow:var(--shadow-sm); border-radius:var(--r-lg); padding:0 15px; height:52px; transition:border-color .15s var(--ease), box-shadow .15s var(--ease); }
+  .search:focus-within { border-color:var(--point); box-shadow:0 0 0 4px var(--point-soft); }
+  .search svg { flex:none; color:var(--sub2); }
+  .search input { flex:1; min-width:0; border:0; outline:0; font-size:16px; background:transparent; color:var(--text); font-weight:500; }
+  .search input::placeholder { color:var(--sub2); }
   .search input::-webkit-search-cancel-button { display:none; }
-  .search button { border:0; background:none; color:var(--sub); font-size:16px; padding:4px; cursor:pointer; display:none; }
+  .search button { border:0; background:none; color:var(--sub2); font-size:15px; padding:4px; cursor:pointer; display:none; }
   .search.has-text button { display:block; }
-  .chips { display:flex; gap:8px; overflow-x:auto; padding:12px 2px 2px; scrollbar-width:none; }
+  .chips { display:flex; gap:7px; overflow-x:auto; padding:13px 2px 2px; scrollbar-width:none; }
   .chips::-webkit-scrollbar { display:none; }
-  .chip { flex:none; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:7px 13px; font-size:14px; cursor:pointer; }
+  .chip { flex:none; border:1.5px solid var(--line); background:var(--card); color:#55565c; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:600; cursor:pointer; transition:all .15s var(--ease); }
   .chip.on { background:var(--text); border-color:var(--text); color:#fff; }
-  .sortrow { display:flex; justify-content:flex-end; gap:4px; margin-top:8px; }
-  .sort { border:0; background:none; color:var(--sub); font-size:12px; font-weight:600; padding:5px 9px; border-radius:8px; cursor:pointer; }
+  .sortrow { display:flex; justify-content:flex-end; gap:2px; margin-top:10px; }
+  .sort { border:0; background:none; color:var(--sub); font-size:12px; font-weight:700; padding:6px 10px; border-radius:999px; cursor:pointer; transition:background .15s var(--ease); }
   .sort.on { background:var(--point-soft); color:var(--point); }
-  .notice { margin:12px 2px 4px; font-size:12px; color:var(--sub); }
+  .notice { margin:14px 2px 4px; font-size:12.5px; color:var(--sub); font-weight:500; }
   .list { display:flex; flex-direction:column; gap:10px; margin-top:8px; }
-  .deal { display:block; width:100%; text-align:left; font:inherit; box-sizing:border-box; background:var(--card); border-radius:16px; padding:14px 16px; color:inherit; border:1px solid transparent; cursor:pointer; }
-  .deal:active { border-color:var(--line); background:#fafafa; }
-  .deal.ended { opacity:.45; }
-  .meta { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--sub); margin-bottom:6px; }
-  .shop { background:var(--point-soft); color:var(--point); font-weight:600; padding:2px 7px; border-radius:6px; }
-  .src { margin-left:auto; }
-  .end { font-size:11px; font-weight:600; color:#fff; background:#9a9aa0; padding:2px 6px; border-radius:5px; }
-  .title { font-size:15px; line-height:1.4; margin:0 0 8px; word-break:keep-all; }
-  .title mark { background:#ffe58a; color:inherit; border-radius:3px; }
+  .deal { display:block; width:100%; text-align:left; font:inherit; box-sizing:border-box; background:var(--card); border-radius:var(--r-lg); padding:15px 16px; color:inherit; border:1px solid rgba(23,23,26,.04); box-shadow:var(--shadow-sm); cursor:pointer; transition:transform .12s var(--ease), box-shadow .12s var(--ease); }
+  .deal:active { transform:scale(.985); box-shadow:none; background:#fafafb; }
+  .deal.ended { opacity:.4; }
+  .meta { display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--sub); margin-bottom:7px; font-weight:500; }
+  .shop { background:var(--point-soft); color:var(--point); font-weight:700; padding:3px 8px; border-radius:7px; }
+  .src { margin-left:auto; color:var(--sub2); }
+  .end { font-size:10.5px; font-weight:700; color:#fff; background:#aaacb3; padding:2px 6px; border-radius:5px; }
+  .title { font-size:15px; line-height:1.45; margin:0 0 9px; word-break:keep-all; font-weight:600; letter-spacing:-0.01em; }
+  .title mark { background:#ffe58a; color:inherit; border-radius:3px; padding:0 1px; }
   .bottom { display:flex; align-items:center; gap:10px; }
-  .price { font-size:17px; font-weight:700; letter-spacing:-0.02em; }
-  .ship { font-size:12px; color:var(--sub); }
-  .unit { display:block; font-weight:600; color:#3a3a3c; font-size:12px; margin-top:1px; }
-  .price-badge { display:inline-block; margin-left:5px; font-size:10px; font-weight:700; padding:1px 6px; border-radius:6px; vertical-align:middle; }
+  .price { font-size:17.5px; font-weight:800; letter-spacing:-0.02em; }
+  .ship { font-size:11.5px; color:var(--sub); font-weight:500; }
+  .unit { display:block; font-weight:700; color:#4a4b52; font-size:11.5px; margin-top:2px; }
+  .price-badge { display:inline-block; margin-left:5px; font-size:10px; font-weight:800; padding:2px 6px; border-radius:6px; vertical-align:middle; }
   .price-badge.best { background:#ffe9e3; color:var(--point); }
   .price-badge.good { background:var(--good-soft); color:var(--good); }
-  .d-unit { display:inline-block; margin-top:8px; background:#f1f1f4; border-radius:8px; padding:4px 9px; font-size:13px; font-weight:600; }
-  .stats { margin-left:auto; display:flex; gap:10px; font-size:12px; color:var(--sub); }
+  .d-unit { display:inline-block; margin-top:9px; background:#f3f3f6; border-radius:var(--r-sm); padding:5px 10px; font-size:13px; font-weight:700; }
+  .stats { margin-left:auto; display:flex; gap:10px; font-size:11.5px; color:var(--sub2); font-weight:600; }
   .deal-row { display:flex; gap:12px; }
-  .thumb { flex:none; width:64px; height:64px; border-radius:12px; object-fit:cover; background:#f1f1f4; }
+  .thumb { flex:none; width:68px; height:68px; border-radius:var(--r-md); object-fit:cover; background:#f1f1f4; }
   .deal-body { flex:1; min-width:0; }
-  .empty { text-align:center; color:var(--sub); padding:60px 0; font-size:14px; line-height:1.6; }
-  footer { text-align:center; color:var(--sub); font-size:11px; margin-top:28px; line-height:1.6; }
+  .empty { text-align:center; color:var(--sub); padding:70px 0; font-size:14px; line-height:1.7; }
+  footer { text-align:center; color:var(--sub2); font-size:11px; margin-top:32px; line-height:1.7; }
+  footer a { color:var(--sub); }
 
   /* 상세 시트 */
-  .dim { position:fixed; inset:0; background:rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .2s; z-index:20; }
+  .dim { position:fixed; inset:0; background:rgba(15,15,18,.4); backdrop-filter:blur(1px); opacity:0; pointer-events:none; transition:opacity .25s var(--ease); z-index:20; }
   .dim.on { opacity:1; pointer-events:auto; }
   .sheet { position:fixed; left:0; right:0; bottom:0; z-index:21; max-width:640px; margin:0 auto; background:var(--card);
-    border-radius:20px 20px 0 0; max-height:92vh; overflow-y:auto; transform:translateY(100%); transition:transform .25s ease;
-    padding:10px 18px calc(24px + env(safe-area-inset-bottom)); }
+    border-radius:26px 26px 0 0; max-height:92vh; overflow-y:auto; transform:translateY(100%); transition:transform .3s var(--ease);
+    padding:10px 18px calc(24px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(23,23,26,.12); }
   .sheet.on { transform:none; }
-  .grab { width:40px; height:5px; border-radius:3px; background:#ddd; margin:0 auto 12px; }
-  .close { position:absolute; top:10px; right:12px; border:0; background:#f1f1f4; width:32px; height:32px; border-radius:50%; font-size:15px; color:var(--sub); cursor:pointer; }
-  .d-img { display:block; width:100%; max-height:280px; object-fit:cover; border-radius:14px; background:#f1f1f4; margin:4px 0 6px; }
-  .d-name { font-size:18px; line-height:1.4; margin:8px 0 10px; word-break:keep-all; font-weight:600; }
-  .d-price { font-size:26px; font-weight:800; letter-spacing:-0.03em; }
-  .d-sub { font-size:13px; color:var(--sub); margin-top:4px; }
-  .go { display:block; text-align:center; margin:16px 0 4px; padding:14px; border-radius:14px; background:var(--text); color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
-  .go.coupang { background:#fff; color:#4c00bd; border:1.5px solid #4c00bd; margin-top:8px; }
-  .sec { margin-top:22px; padding-top:18px; border-top:8px solid var(--bg); margin-left:-18px; margin-right:-18px; padding-left:18px; padding-right:18px; }
-  .sec h2 { font-size:16px; margin:0 0 10px; }
+  .grab { width:36px; height:4px; border-radius:3px; background:var(--sub2); opacity:.5; margin:4px auto 14px; }
+  .close { position:absolute; top:12px; right:14px; border:0; background:#f1f1f4; width:32px; height:32px; border-radius:50%; font-size:14px; color:var(--sub); cursor:pointer; transition:background .15s; }
+  .close:active { background:#e4e4e8; }
+  .d-img { display:block; width:100%; max-height:280px; object-fit:cover; border-radius:var(--r-lg); background:#f1f1f4; margin:4px 0 8px; }
+  .d-name { font-size:18px; line-height:1.45; margin:8px 0 10px; word-break:keep-all; font-weight:700; letter-spacing:-0.01em; }
+  .d-price { font-size:27px; font-weight:800; letter-spacing:-0.03em; }
+  .d-sub { font-size:13px; color:var(--sub); margin-top:5px; font-weight:500; }
+  .go { display:block; text-align:center; margin:18px 0 4px; padding:15px; border-radius:var(--r-md); background:var(--text); color:#fff; text-decoration:none; font-weight:700; font-size:15px; transition:transform .12s var(--ease); }
+  .go:active { transform:scale(.98); }
+  .go.coupang { background:#fff; color:#4c00bd; border:1.5px solid #ece0ff; box-shadow:var(--shadow-sm); margin-top:9px; }
+  .sec { margin-top:24px; padding-top:20px; border-top:8px solid var(--bg); margin-left:-18px; margin-right:-18px; padding-left:18px; padding-right:18px; }
+  .sec h2 { font-size:16px; margin:0 0 12px; font-weight:800; letter-spacing:-0.01em; }
   .term { display:flex; gap:8px; }
-  .term input { flex:1; min-width:0; font-size:15px; border:1.5px solid var(--line); border-radius:10px; padding:9px 11px; outline:0; }
-  .term input:focus { border-color:var(--point); }
-  .term button { border:0; background:var(--point); color:#fff; border-radius:10px; padding:0 14px; font-size:14px; font-weight:600; cursor:pointer; }
-  .verdict { margin:14px 0 10px; padding:12px 14px; border-radius:12px; font-size:15px; font-weight:600; line-height:1.45; }
+  .term input { flex:1; min-width:0; font-size:15px; border:1.5px solid var(--line); border-radius:var(--r-sm); padding:10px 12px; outline:0; background:#fafafb; }
+  .term input:focus { border-color:var(--point); background:#fff; }
+  .term button { border:0; background:var(--point); color:#fff; border-radius:var(--r-sm); padding:0 16px; font-size:14px; font-weight:700; cursor:pointer; }
+  .verdict { margin:14px 0 10px; padding:14px 16px; border-radius:var(--r-md); font-size:15px; font-weight:700; line-height:1.5; }
   .verdict.good { background:var(--good-soft); color:var(--good); }
   .verdict.bad { background:var(--bad-soft); color:var(--bad); }
-  .verdict.mid { background:#f1f1f4; color:var(--text); }
-  .verdict small { display:block; font-weight:400; font-size:12px; opacity:.85; margin-top:2px; }
+  .verdict.mid { background:#f3f3f6; color:var(--text); }
+  .verdict small { display:block; font-weight:500; font-size:12px; opacity:.8; margin-top:3px; }
   .nums { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; }
-  .nums div { background:var(--bg); border-radius:10px; padding:10px; text-align:center; }
-  .nums b { display:block; font-size:15px; }
-  .nums span { font-size:11px; color:var(--sub); }
-  .chart { width:100%; height:auto; display:block; margin:6px 0 2px; }
-  .hint { font-size:11px; color:var(--sub); line-height:1.5; margin:6px 0 10px; }
+  .nums div { background:var(--bg); border-radius:var(--r-sm); padding:11px; text-align:center; }
+  .nums b { display:block; font-size:15px; font-weight:800; }
+  .nums span { font-size:11px; color:var(--sub); font-weight:600; }
+  .chart { width:100%; height:auto; display:block; margin:8px 0 2px; }
+  .hint { font-size:11px; color:var(--sub2); line-height:1.6; margin:8px 0 10px; }
   .past { list-style:none; padding:0; margin:0; }
-  .past li a { display:flex; gap:10px; align-items:center; padding:11px 2px; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
-  .past .pn { flex:1; min-width:0; font-size:13px; line-height:1.35; }
-  .past .pn small { display:block; color:var(--sub); font-size:11px; margin-top:2px; }
-  .past .pp { font-weight:700; font-size:14px; white-space:nowrap; }
+  .past li a { display:flex; gap:10px; align-items:center; padding:12px 2px; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
+  .past .pn { flex:1; min-width:0; font-size:13px; line-height:1.4; font-weight:500; }
+  .past .pn small { display:block; color:var(--sub2); font-size:11px; margin-top:2px; font-weight:500; }
+  .past .pp { font-weight:800; font-size:14px; white-space:nowrap; }
   .past li.me .pp { color:var(--point); }
   .past li.low .pp::before { content:"최저 "; font-size:10px; color:var(--good); font-weight:700; }
-  .loading { color:var(--sub); font-size:13px; padding:16px 0; text-align:center; }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
-  .tag { font-size:12px; color:#4a6fa5; background:#eef3fb; border-radius:6px; padding:3px 8px; cursor:pointer; }
+  .loading { color:var(--sub2); font-size:13px; padding:20px 0; text-align:center; font-weight:500; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .tag { font-size:12px; color:#4a6fa5; background:#eef3fb; font-weight:600; border-radius:7px; padding:4px 9px; cursor:pointer; transition:background .15s; }
   .tag:active { background:#dde7f7; }
-  .src b { color:var(--text); font-weight:600; }
-  .d-tags { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 2px; }
-  .d-tag { display:flex; align-items:center; border-radius:999px; background:#eef3fb; overflow:hidden; font-size:13px; }
-  .d-tag span { padding:6px 4px 6px 11px; color:#4a6fa5; cursor:pointer; }
-  .d-tag button { border:0; background:none; padding:6px 10px 6px 6px; cursor:pointer; font-size:13px; }
-  .also { margin:10px 0 0; font-size:13px; color:var(--sub); }
-  .also a { color:var(--text); font-weight:600; margin-left:6px; }
-  .bell { border:0; background:var(--card); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:600; color:var(--text); cursor:pointer; box-shadow:0 0 0 1px var(--line) inset; }
+  .src b { color:var(--text); font-weight:700; }
+  .d-tags { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 2px; }
+  .d-tag { display:flex; align-items:center; border-radius:999px; background:#eef3fb; overflow:hidden; font-size:13px; font-weight:600; }
+  .d-tag span { padding:7px 4px 7px 12px; color:#4a6fa5; cursor:pointer; }
+  .d-tag button { border:0; background:none; padding:7px 11px 7px 6px; cursor:pointer; font-size:13px; }
+  .also { margin:12px 0 0; font-size:13px; color:var(--sub); font-weight:500; }
+  .also a { color:var(--text); font-weight:700; margin-left:6px; }
+  .bell { border:0; background:var(--card); border-radius:999px; padding:7px 13px; font-size:13px; font-weight:700; color:var(--text); cursor:pointer; box-shadow:var(--shadow-sm); }
   .brand-r { display:flex; align-items:center; gap:10px; }
-  .alert-btn { display:block; width:100%; margin:10px 0 4px; padding:13px; border-radius:14px; border:1.5px solid #229ed9; background:#fff; color:#229ed9; font-weight:700; font-size:15px; cursor:pointer; }
-  .a-title { font-size:20px; font-weight:800; margin:8px 0 6px; }
-  .a-desc { font-size:14px; color:var(--sub); line-height:1.5; margin:0 0 16px; }
+  .alert-btn { display:block; width:100%; margin:10px 0 4px; padding:14px; border-radius:var(--r-md); border:1.5px solid #c9e9f7; background:#fff; color:var(--tg); font-weight:700; font-size:15px; cursor:pointer; transition:background .15s; }
+  .alert-btn:active { background:#f2faff; }
+  .a-title { font-size:21px; font-weight:800; margin:10px 0 6px; letter-spacing:-0.02em; }
+  .a-desc { font-size:14px; color:var(--sub); line-height:1.6; margin:0 0 18px; font-weight:500; }
   .kw-row { display:flex; gap:8px; }
-  .kw-row input { flex:1; min-width:0; font-size:16px; border:1.5px solid var(--line); border-radius:12px; padding:11px 12px; outline:0; }
-  .kw-row input:focus { border-color:var(--point); }
-  .kw-row button { border:0; background:var(--text); color:#fff; border-radius:12px; padding:0 16px; font-size:15px; font-weight:600; cursor:pointer; }
-  .kws { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; min-height:8px; }
-  .kw { background:var(--point-soft); color:var(--point); border-radius:999px; padding:6px 8px 6px 12px; font-size:14px; font-weight:600; display:flex; align-items:center; gap:4px; }
-  .kw button { border:0; background:none; color:var(--point); font-size:14px; cursor:pointer; padding:0 4px; }
-  .tg { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:16px 0 8px; padding:15px; border:0; border-radius:14px; background:#229ed9; color:#fff; font-size:16px; font-weight:700; cursor:pointer; text-decoration:none; }
-  .tg[disabled] { opacity:.45; cursor:default; }
-  .a-msg { font-size:13px; text-align:center; min-height:18px; margin:4px 0; }
+  .kw-row input { flex:1; min-width:0; font-size:16px; border:1.5px solid var(--line); border-radius:var(--r-md); padding:12px 13px; outline:0; background:#fafafb; }
+  .kw-row input:focus { border-color:var(--point); background:#fff; }
+  .kw-row button { border:0; background:var(--text); color:#fff; border-radius:var(--r-md); padding:0 17px; font-size:15px; font-weight:700; cursor:pointer; }
+  .kws { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; min-height:8px; }
+  .kw { background:var(--point-soft); color:var(--point); border-radius:999px; padding:7px 8px 7px 13px; font-size:14px; font-weight:700; display:flex; align-items:center; gap:4px; }
+  .kw button { border:0; background:none; color:var(--point); font-size:14px; cursor:pointer; padding:0 5px; }
+  .tg { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:18px 0 8px; padding:16px; border:0; border-radius:var(--r-md); background:linear-gradient(135deg,#2aa8e0,var(--tg)); color:#fff; font-size:16px; font-weight:800; cursor:pointer; text-decoration:none; box-shadow:0 8px 20px rgba(34,158,217,.3); transition:transform .12s var(--ease); }
+  .tg:active { transform:scale(.98); }
+  .tg[disabled] { opacity:.4; cursor:default; box-shadow:none; }
+  .a-msg { font-size:13px; text-align:center; min-height:18px; margin:6px 0; font-weight:500; }
   .a-msg.err { color:var(--bad); }
-  .a-alt { text-align:center; font-size:13px; color:var(--sub); margin:6px 0 14px; }
-  .a-alt a { color:#229ed9; font-weight:600; }
-  .a-note { font-size:11px; color:var(--sub); line-height:1.6; background:var(--bg); border-radius:10px; padding:10px 12px; margin-top:10px; }
+  .a-alt { text-align:center; font-size:13px; color:var(--sub); margin:8px 0 16px; font-weight:500; }
+  .a-alt a { color:var(--tg); font-weight:700; }
+  .a-note { font-size:11px; color:var(--sub2); line-height:1.7; background:var(--bg); border-radius:var(--r-sm); padding:11px 13px; margin-top:12px; }
 </style>
 </head>
 <body>
@@ -187,90 +208,7 @@
   <main class="list" id="list"><div class="loading">딜을 불러오는 중…</div></main>
   <noscript>
   <!-- SEO_SNAPSHOT_START -->
-<h2>최근 핫딜</h2>
-<ul>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757046">아메리칸솔루션 그랜드마스터 카사벤토 6kg 2개 · 30,490원 · 한고연몰</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757045">조지루시 26년 신제품 신생아 4L 가열식 가습기 · 399,000원 · 스마일리더</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757044">드농 실키 앤 소프트 뿌리는 바디로션 1+1 · 11,900원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757043">인터덴탈 크로스액션 초극세모 칫솔 30개 · 8,900원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757042">국내산 겨울 봄동 배추 1kg · 5,900원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757041">기존이용자 마이핏v 이뮨 비타민 8x4 32개 · 46,000원 · 동국제약건강몰</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757040">카스 올제로 라임 무알콜 330ml 24캔 · 15,840원 · 11번가</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757039">국내산 1등급 돈마호크 150g x 10팩 총 1.5kg · 19,900원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757038">돌체구스토 지니오S 쉐어+캡슐 3box+머그컵 2개+6p틴케이스 · 89,205원 · SK스토아</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757037">앙블랑 세이프 인디핑크 아기물티슈 63(grm) 휴대캡형 12팩 · 6,900원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757036">부르르 밀크소다 제로 250ml x 30캔 · 12,000원 · 카카오톡</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757035">폴햄 히든밴딩 사방스판 코듀로이 팬츠 · 20,790원 · 옥션</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757034">국내산 골드키위 소과 2kg 34과 내외 · 6,800원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757033">천호엔케어 흑염소/홍삼스틱/블루베리 등 다양 · 35,000원~ · 자사몰</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757032">프로젝트엠 플레스 투웨이 후드집업 · 18,140원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757031">쭈꾸미볶음 300g 4팩 · 19,600원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757030">휠라키즈 리본폼폼 덕다운 외 구스다운/상하복 등 다양 · 96,620원~ · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757029">진한가 대파 소고기 듬뿍 육개장 850g 3팩 · 22,500원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757028">26년 진품 경기미 상등급 10kg · 27,800원 · 11번가</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757027">코크제로 350ml X24 + 닥터페퍼 제로 350ml X24 · 26,900원 · ssg</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757026">소곱창 전골1kg 2팩 · 11,800원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757025">선진포크 한돈 동물복지 제육볶음 400g x 2팩 총 800g · 10,970원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757024">노브랜드버거 모바일금액권 1만원권 · 8,000원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757023">트리플에스 SSS 탈모완화샴푸 1350ml  1+1 · 34,630원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757022">KT 스카이라이프 알뜰폰 유심 · 100원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757021">페스츄리 바베큐 오징어 150g+150g 총300g 1봉 · 7,980원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757020">안성농협 특등급  참드림 10kg · 31,980원 · 기타</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757019">장순필 가마솥 특육개탕 육개장 700g 5봉 + 생면 1kg 1봉 (200g*5개입) · 22,900원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757018">국내산 알배추 쌈배추 1kg · 4,990원 · 11번가</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757017">돌 DOLE 과일주스 120ml 32개입 골라담기 · 6,990원 · 자사몰</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757016">국내산 제주 감귤 10kg · 9,060원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757015">배윤자 소곱창전골 800g 5팩+깍두기 800g 증정 · 25,900원 · 동원몰</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757014">바르온 도가니탕 500g 5팩 · 10,900원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757013">레인OK 메탈그래핀 하이브리드 와이퍼 차량 한대분 · 16,560원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757011">봄동 2kg 내외 · 6,160원 · 옥션</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757010">커버낫 패밀리세일 C로고 맨투맨 외 최대 ~83% · 35,887원~ · 자사몰</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757009">쌍화 순살족발 300g X 4개 앞다리살100% · 17,790원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757008">국내산 수제 두부과자 110g x 5팩 · 8,900원 · GS샵</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757007">아이더 남성 릿지 푸퍼 후디 다운자켓 2종 택1 · 153,050원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757006">스파클 무라벨 생수 500ml 40병 · 2,315원 · 토스</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757005">3XL 대왕쥐포 300g · 8,490원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757004">디테일링 식스센스 실리콘 발수코팅 하이브리드 와이퍼+증정품 · 12,900원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757003">산지직송 통영 생굴 2kg · 15,570원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757002">썬플러스 거창 산지직송 고당도 후지 부사사과 · 9,010원~ · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757001">폴햄 여성 말랑 후리스 하이넥 긴팔티 · 8,330원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=757000">베네통키즈 그래픽 포인트 맨투맨+하의 세트 · 37,200원 · 롯데온</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756999">스파게티소스 로제 600g x 2개 + 베이컨 토마토 600g x 2개 · 13,910원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756998">[2026년 햇과메기 산지직송 포항 구룡포 과메기 5미 야채세트 · 13,410원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756997">내셔널지오그래픽키즈 큐브FF 컨투어 키즈 운동화 · 37,080원 · 옥션</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756996">썬키스트 에너지 355ml 24개 · 15,770원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756995">슈퍼보온 보아털기모 활동성 카고 조거팬츠 1+1 · 23,920원 · 애슬러</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756994">불멍 캠핑 화로대 8종 모음 (전용가방포함) · 19,900원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756993">하츠 빈앤홈 캡슐 원두 반자동 에스프레소 커피머신 · 79,000원 · 톡딜</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756992">헤드 HD-002 에너지 리커버리 워킹화 · 39,900원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756991">초코파이 48P 1872g · 12,900원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756990">다림 팥물 500g 5팩 외 팥칼국수/들깨수제비 세트 · 12,510원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756989">밤부베베 아기 패드 B(L) 100x140cm · 18,400원 · 공홈</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756988">컬쳐랜드 상품권 5만원 · 46,500원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756987">내셔널지오그래픽 키즈 글로시 패딩 · 89,040원 · 무신사</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756986">더 진한 특품 참기름 350ml 1+1 · 11,520원 · 톡딜</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756985">로지텍 MX Master 4 무선 블루투스 마우스 최신상 · 113,900원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756984">B7 약산성 샴푸 1000ml 2개+200ml+파우치10매+핸드크림 · 23,300원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756983">나랑드사이다 350ml 24캔 3종 택1 · 11,960원 · 옥션</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756982">오징어순대 2팩 + 명태회무침 220g · 27,800원 · 톡딜</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756981">마인트리 루테인지아잔틴 6개월분 · 21,900원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756980">삼육두유,유정란,라리,돈시몬,붕어빵,가리비,육류,생굴,오징어튀김,생선까스,고메함박,소바바,목우촌,김치,컵라면,과자,바리스타룰스 (다양/무료) · 가격 확인 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756979">바이빠세 퍼퓸 바디워시 1L 1+1 · 9,500원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756978">만토바 엑스트라 버진 레몬 올리브오일 · 9,500원 · KREAM</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756977">오리온 다이제샌드 초코스프레드 x 12개 · 13,600원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756976">프로즌 원팩 낙곱새 880g x 2팩 · 19,990원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756975">제주 고당도 레드향 2kg 중소과 (8~13과) · 15,940원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756974">제육볶음 고추장불고기 300g 4팩 · 9,970원 · 지마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756973">슬립앤슬립 연말 기획전 · 29,000원~ · 공홈</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756972">헬스브로 칼슘 마그네슘 아연 비타민D 6개월분 · 11,590원 · G마켓</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756971">제주 구좌 당근 3kg · 8,640원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756970">두웰 보들뱀부 호텔수건 180g 7장 · 27,810원~ · 톡딜</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756969">뷰카 고불소 구취케어 치약 8+2개 · 17,300원 · 카카오</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756968">히알루론산 수분 앰플 80ml, 2개세트 · 9,900원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756967">하츠 환풍기 티오람미니 플러스 HMF-J400 · 159,000원 · 네이버</a></li>
-<li><a href="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&amp;no=756966">오징어집 78g 20개 · 18,710원 · 지마켓</a></li>
-</ul>
-<!-- SEO_SNAPSHOT_END -->
+  <!-- SEO_SNAPSHOT_END -->
   </noscript>
   <footer>딜 출처: 뽐뿌 · 클리앙 · 루리웹. 자세한 내용은 각 원문에서 확인하세요.<br>가격·재고는 수시로 바뀔 수 있어요.<br><a href="#" id="footAlert" style="color:inherit">🔔 텔레그램 키워드 알림 받기</a></footer>
 </div>
