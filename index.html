@@ -353,21 +353,27 @@ function unitInfo(name) {
     const kind = /^(ml|㎖|리터|l|ℓ)$/.test(u) ? "ml" : "g";
     if (/^(리터|l|ℓ|kg|㎏)$/.test(u)) v *= 1000;
     const after = s.slice(AM.lastIndex, AM.lastIndex + 24);
-    const c = after.match(new RegExp(`^\\s*(?:x\\s*(\\d+)|(\\d+)\\s*(?:${UNIT_CNT})(?![가-힣]))((?:\\s*\\+\\s*\\d+\\s*(?:${UNIT_CNT})(?![가-힣]))*)`));
+    const c = after.match(new RegExp(`^\\s*(?:x\\s*(\\d+)|(\\d+)\\s*(${UNIT_CNT})(?![가-힣]))((?:\\s*\\+\\s*\\d+\\s*(?:${UNIT_CNT})(?![가-힣]))*)`));
     let cnt = c ? +(c[1] || c[2]) : null;
-    if (c && c[3]) for (const e of c[3].matchAll(/\d+/g)) cnt += +e[0];
-    terms.push({ kind, v, cnt });
+    let cntUnit = c ? c[3] : null;
+    if (c && c[4]) for (const e of c[4].matchAll(/\d+/g)) cnt += +e[0];
+    terms.push({ kind, v, cnt, cntUnit });
   }
   if (terms.length) {
     const kind = terms[0].kind, same = terms.filter((t) => t.kind === kind);
     if (same.length === 1 && same[0].cnt == null) {
       const rest = s.replace(AM, " ");
-      const cs = [...rest.matchAll(new RegExp(`(\\d+)\\s*(?:${UNIT_CNT})(?![가-힣])`, "g"))];
-      if (cs.length === 1) same[0].cnt = +cs[0][1];
+      const cs = [...rest.matchAll(new RegExp(`(\\d+)\\s*(${UNIT_CNT})(?![가-힣])`, "g"))];
+      if (cs.length === 1) { same[0].cnt = +cs[0][1]; same[0].cntUnit = cs[0][2]; }
     }
     if (new RegExp(`\\+\\s*\\d+(?:\\.\\d+)?(?!\\s*(?:ml|㎖|리터|l|ℓ|kg|㎏|g|그램|x|${UNIT_CNT}|\\d))`).test(s)) return null; // 단위 없는 +숫자는 헷갈려서 건너뛰어요
     const total = same.reduce((a, t) => a + t.v * (t.cnt || 1), 0);
-    return total >= 10 ? { kind, total } : null;
+    if (total < 10) return null;
+    // 봉지 하나가 100g(ml) 이하로 작고 여러 개면, 100g당보다 1개(봉)당 가격이 더 와닿아요
+    if (same.length === 1 && same[0].cnt >= 2 && same[0].v <= 100 && same[0].cntUnit) {
+      return { kind: "ea", total: same[0].cnt, label: same[0].cntUnit };
+    }
+    return { kind, total };
   }
   const cs = [...s.matchAll(new RegExp(`(\\d+)\\s*(${UNIT_CNT})(?![가-힣])`, "g"))];
   if (cs.length === 1 && +cs[0][1] > 1) return { kind: "ea", total: +cs[0][1], label: cs[0][2] };
